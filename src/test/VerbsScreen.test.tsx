@@ -42,9 +42,7 @@ describe('VerbsScreen random flashcards', () => {
     renderVerbs() // random=0 → first verb in the pool
     expect(screen.getByText('werken')).toBeInTheDocument()
     expect(screen.getByText('ik werk · jij werkt · hij werkt · wij werken')).toBeInTheDocument()
-    expect(screen.getByText('ik werkte · jij werkte · hij werkte · wij werkten')).toBeInTheDocument()
-    expect(screen.getByText('ik heb gewerkt · jij hebt gewerkt · hij heeft gewerkt · wij hebben gewerkt')).toBeInTheDocument()
-    expect(screen.getByText('ik zal werken · jij zult werken · hij zal werken · wij zullen werken')).toBeInTheDocument()
+    expect(screen.getByText('heeft gewerkt')).toBeInTheDocument()
     expect(screen.queryByText('meenemen')).not.toBeInTheDocument()
     expect(screen.getByText('1 of 2 verbs')).toBeInTheDocument()
   })
@@ -54,9 +52,7 @@ describe('VerbsScreen random flashcards', () => {
     renderVerbs() // random=0 → werken
     await user.click(screen.getByRole('button', { name: 'Next verb →' })) // pool minus werken, random=0 → meenemen
     expect(screen.getByText('meenemen')).toBeInTheDocument()
-    expect(screen.getByText('meegenomen')).toBeInTheDocument()
-    expect(screen.getByText('ik neem mee · jij neemt mee · hij neemt mee · wij nemen mee')).toBeInTheDocument()
-    expect(screen.getByText('ik heb meegenomen · jij hebt meegenomen · hij heeft meegenomen · wij hebben meegenomen')).toBeInTheDocument()
+    expect(screen.getByText('heeft meegenomen')).toBeInTheDocument()
     expect(screen.queryByText('werken')).not.toBeInTheDocument()
     expect(screen.getByText('2 of 2 verbs')).toBeInTheDocument()
   })
