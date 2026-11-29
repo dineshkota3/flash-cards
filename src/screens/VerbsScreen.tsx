@@ -14,11 +14,21 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: 'separable', label: 'Separable' },
 ]
 
+const PERSONS = ['ik', 'jij', 'hij', 'wij'] as const
+// Auxiliary conjugations for the perfectum (hebben/zijn) and future (zullen).
+const AUX_CONJ: Record<string, string[]> = {
+  hebben: ['heb', 'hebt', 'heeft', 'hebben'],
+  zijn: ['ben', 'bent', 'is', 'zijn'],
+}
+const FUTURE_CONJ = ['zal', 'zult', 'zal', 'zullen']
+const joinExamples = (examples: string[]) => examples.join(' · ')
+
 function ConjugationCard({ word }: { word: Word }) {
-  const [ik, jij, hij, wij] = word.dutch_present_forms
-  const [pastSg, ...pastPl] = word.dutch_past_forms
+  const present = word.dutch_present_forms
+  const pastSg = word.dutch_past_forms[0]
+  const pastPl = word.dutch_past_forms[1] ?? pastSg
   const participle = word.dutch_participle_forms[0]
-  const aux = word.dutch_auxiliary === 'zijn' ? 'is' : 'heeft'
+  const auxConj = AUX_CONJ[word.dutch_auxiliary] ?? AUX_CONJ.hebben!
   return (
     <section className="rounded-3xl bg-ioscard p-5 shadow-sm ring-1 ring-black/5">
       <div className="flex items-baseline justify-between gap-2">
@@ -28,16 +38,11 @@ function ConjugationCard({ word }: { word: Word }) {
       <dl className="mt-3 space-y-2 text-[15px]">
         <div className="flex gap-2">
           <dt className="w-[92px] shrink-0 text-iosgray">Present</dt>
-          <dd>
-            ik {ik} · jij {jij} · hij {hij} · wij {wij}
-          </dd>
+          <dd>{joinExamples(PERSONS.map((p, i) => `${p} ${present[i] ?? ''}`))}</dd>
         </div>
         <div className="flex gap-2">
           <dt className="w-[92px] shrink-0 text-iosgray">Past</dt>
-          <dd>
-            {pastSg}
-            {pastPl.length > 0 && pastPl[0] !== pastSg && ` · ${pastPl.join(' · ')}`}
-          </dd>
+          <dd>{joinExamples([`${PERSONS[0]} ${pastSg}`, `${PERSONS[1]} ${pastSg}`, `${PERSONS[2]} ${pastSg}`, `${PERSONS[3]} ${pastPl}`])}</dd>
         </div>
         <div className="flex gap-2">
           <dt className="w-[92px] shrink-0 text-iosgray">Participle</dt>
@@ -45,15 +50,11 @@ function ConjugationCard({ word }: { word: Word }) {
         </div>
         <div className="flex gap-2">
           <dt className="w-[92px] shrink-0 text-iosgray">Perfectum</dt>
-          <dd>
-            {aux} {participle}
-          </dd>
+          <dd>{joinExamples(PERSONS.map((p, i) => `${p} ${auxConj[i]} ${participle}`))}</dd>
         </div>
         <div className="flex gap-2">
           <dt className="w-[92px] shrink-0 text-iosgray">Future</dt>
-          <dd>
-            ik zal {word.dutch} · wij zullen {word.dutch}
-          </dd>
+          <dd>{joinExamples(PERSONS.map((p, i) => `${p} ${FUTURE_CONJ[i]} ${word.dutch}`))}</dd>
         </div>
       </dl>
     </section>
