@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useApp } from '../context/AppContext'
 import { Screen } from '../components/Screen'
 import { TabBar } from '../components/TabBar'
+import { PrimaryButton } from '../components/PrimaryButton'
 import { wordsForDirection, type VerbGroup } from '../lib/directions'
 import type { Word } from '../lib/types'
 
@@ -59,58 +60,67 @@ function ConjugationCard({ word }: { word: Word }) {
   )
 }
 
+const pickRandom = <T,>(items: T[]): T => items[Math.floor(Math.random() * items.length)]
+
 export function VerbsScreen() {
   const { words } = useApp()
   const [filter, setFilter] = useState<Filter>('all')
-  const [search, setSearch] = useState('')
+  const [currentId, setCurrentId] = useState<number | null>(null)
 
-  const verbs = useMemo(
-    () =>
-      wordsForDirection(words, 'nl_past', filter === 'all' ? undefined : filter).filter(
-        // Defensive: skip any word missing curated present forms (e.g. a stale cache).
-        (v) => v.dutch_present_forms.length > 0,
-      ),
-    [words, filter],
-  )
-  const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase()
-    if (!q) return verbs
-    return verbs.filter(
-      (v) => v.dutch.toLowerCase().includes(q) || v.english.toLowerCase().includes(q),
-    )
-  }, [verbs, search])
+  const verbs = useMemo(() => {
+    // Dedupe by dutch: beginnen/bellen exist as two deck cards but are one verb.
+    const seen = new Set<string>()
+    return wordsForDirection(words, 'nl_past', filter === 'all' ? undefined : filter).filter((v) => {
+      if (v.dutch_present_forms.length === 0 || seen.has(v.dutch.toLowerCase())) return false
+      seen.add(v.dutch.toLowerCase())
+      return true
+    })
+  }, [words, filter])
+  const current = useMemo(() => verbs.find((v) => v.id === currentId), [verbs, currentId])
+
+  // Draw when the pool first fills or the current verb left it (filter change).
+  useEffect(() => {
+    if (verbs.length > 0 && !verbs.some((v) => v.id === currentId)) {
+      setCurrentId(pickRandom(verbs).id)
+    }
+  }, [verbs, currentId])
+
+  function nextVerb() {
+    const pool = verbs.filter((v) => v.id !== currentId)
+    if (pool.length > 0) setCurrentId(pickRandom(pool).id)
+  }
 
   return (
     <>
       <Screen title="Verb forms">
-        <div className="mt-3 space-y-2">
-          <div className="flex gap-1.5">
-            {FILTERS.map((f) => (
-              <button
-                key={f.value}
-                onClick={() => setFilter(f.value)}
-                className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium ${
-                  filter === f.value ? 'bg-iosblue text-white' : 'bg-ioscard text-iosgray ring-1 ring-black/5'
-                }`}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search a verb…"
-            aria-label="Search verbs"
-            className="w-full rounded-2xl border-0 bg-white px-4 py-3 text-[15px] shadow-sm outline-none ring-1 ring-black/5 focus:ring-2 focus:ring-iosblue"
-          />
-        </div>
-        <div className="mt-3 space-y-3 pb-4">
-          {filtered.map((v) => (
-            <ConjugationCard key={v.id} word={v} />
+        <div className="mt-3 flex gap-1.5">
+          {FILTERS.map((f) => (
+            <button
+              key={f.value}
+              onClick={() => setFilter(f.value)}
+              className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium ${
+                filter === f.value ? 'bg-iosblue text-white' : 'bg-ioscard text-iosgray ring-1 ring-black/5'
+              }`}
+            >
+              {f.label}
+            </button>
           ))}
-          {filtered.length === 0 && (
-            <p className="mt-8 text-center text-[15px] text-iosgray">No verbs match.</p>
+        </div>
+        <div className="mt-4 space-y-4">
+          {current ? (
+            <>
+              <ConjugationCard word={current} />
+              <p className="text-center text-[13px] text-iosgray">
+                {verbs.findIndex((v) => v.id === current.id) + 1} of {verbs.length} verbs
+              </p>
+              <PrimaryButton onClick={nextVerb} disabled={verbs.length <= 1}>
+                Next verb →
+              </PrimaryButton>
+            </>
+          ) : (
+            <p className="mt-8 text-center text-[15px] text-iosgray">
+              {verbs.length === 0 ? 'No verbs match this filter.' : 'Shuffling the deck…'}
+            </p>
           )}
         </div>
       </Screen>

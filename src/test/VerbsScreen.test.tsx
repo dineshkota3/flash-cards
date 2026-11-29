@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
@@ -34,29 +34,35 @@ function renderVerbs() {
   )
 }
 
-describe('VerbsScreen', () => {
-  it('shows each verb with its forms', () => {
-    renderVerbs()
+describe('VerbsScreen random flashcards', () => {
+  beforeEach(() => vi.spyOn(Math, 'random').mockReturnValue(0))
+  afterEach(() => vi.restoreAllMocks())
+
+  it('shows one random verb card with its forms, not the whole list', () => {
+    renderVerbs() // random=0 → first verb in the pool
     expect(screen.getByText('werken')).toBeInTheDocument()
-    expect(screen.getByText('meenemen')).toBeInTheDocument()
     expect(screen.getByText('ik werk · jij werkt · hij werkt · wij werken')).toBeInTheDocument()
     expect(screen.getByText('heeft gewerkt')).toBeInTheDocument()
-    expect(screen.getByText('ik zal meenemen · wij zullen meenemen')).toBeInTheDocument()
+    expect(screen.queryByText('meenemen')).not.toBeInTheDocument()
+    expect(screen.getByText('1 of 2 verbs')).toBeInTheDocument()
   })
 
-  it('the separable filter hides normal verbs', async () => {
+  it('next verb draws a different one from the pool', async () => {
     const user = userEvent.setup()
-    renderVerbs()
-    await user.click(screen.getByRole('button', { name: 'Separable' }))
+    renderVerbs() // random=0 → werken
+    await user.click(screen.getByRole('button', { name: 'Next verb →' })) // pool minus werken, random=0 → meenemen
     expect(screen.getByText('meenemen')).toBeInTheDocument()
+    expect(screen.getByText('heeft meegenomen')).toBeInTheDocument()
     expect(screen.queryByText('werken')).not.toBeInTheDocument()
+    expect(screen.getByText('2 of 2 verbs')).toBeInTheDocument()
   })
 
-  it('searches by dutch or english', async () => {
+  it('the separable filter scopes the random draw', async () => {
     const user = userEvent.setup()
-    renderVerbs()
-    await user.type(screen.getByLabelText('Search verbs'), 'take along')
+    renderVerbs() // current = werken (normal)
+    await user.click(screen.getByRole('button', { name: 'Separable' })) // werken leaves the pool → redraw from separables
     expect(screen.getByText('meenemen')).toBeInTheDocument()
     expect(screen.queryByText('werken')).not.toBeInTheDocument()
+    expect(screen.getByText('1 of 1 verbs')).toBeInTheDocument()
   })
 })
