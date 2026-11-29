@@ -65,7 +65,11 @@ export function VerbsScreen() {
   const [search, setSearch] = useState('')
 
   const verbs = useMemo(
-    () => wordsForDirection(words, 'nl_past', filter === 'all' ? undefined : filter),
+    () =>
+      wordsForDirection(words, 'nl_past', filter === 'all' ? undefined : filter).filter(
+        // Defensive: skip any word missing curated present forms (e.g. a stale cache).
+        (v) => v.dutch_present_forms.length > 0,
+      ),
     [words, filter],
   )
   const filtered = useMemo(() => {
