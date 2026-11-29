@@ -22,6 +22,8 @@ function makeWord(id: number, dutch: string, english: string): Word {
     dutch_alts: [],
     dutch_past_forms: [],
     dutch_participle_forms: [],
+    dutch_present_forms: [],
+    dutch_auxiliary: 'hebben',
   }
 }
 

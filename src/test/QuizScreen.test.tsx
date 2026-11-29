@@ -23,6 +23,8 @@ const word: Word = {
   dutch_alts: ['de boom'],
   dutch_past_forms: [],
   dutch_participle_forms: [],
+  dutch_present_forms: [],
+  dutch_auxiliary: 'hebben',
 }
 
 function renderQuiz() {
@@ -86,6 +88,8 @@ describe('QuizScreen past-tense modes', () => {
     dutch_alts: [],
     dutch_past_forms: ['werkte', 'werkten'],
     dutch_participle_forms: ['gewerkt'],
+    dutch_present_forms: [],
+    dutch_auxiliary: 'hebben',
   }
 
   function renderPastQuiz(direction: 'nl_past' | 'nl_participle') {
@@ -143,6 +147,8 @@ describe('QuizScreen verb groups and english meaning', () => {
     dutch_alts: [],
     dutch_past_forms: ['werkte', 'werkten'],
     dutch_participle_forms: ['gewerkt'],
+    dutch_present_forms: [],
+    dutch_auxiliary: 'hebben',
   }
   const separableVerb: Word = {
     ...word,
@@ -153,6 +159,8 @@ describe('QuizScreen verb groups and english meaning', () => {
     dutch_alts: [],
     dutch_past_forms: ['nam mee', 'namen mee'],
     dutch_participle_forms: ['meegenomen'],
+    dutch_present_forms: [],
+    dutch_auxiliary: 'hebben',
   }
 
   function renderGrouped(direction: 'nl_past' | 'nl_participle', group: string, pool: Word[]) {

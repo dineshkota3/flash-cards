@@ -6,6 +6,7 @@ import { LoginScreen } from './screens/LoginScreen'
 import { QuizScreen } from './screens/QuizScreen'
 import { ReviewScreen } from './screens/ReviewScreen'
 import { StatsScreen } from './screens/StatsScreen'
+import { VerbsScreen } from './screens/VerbsScreen'
 
 export default function App() {
   return (
@@ -24,6 +25,14 @@ export default function App() {
         element={
           <AuthGate>
             <QuizScreen />
+          </AuthGate>
+        }
+      />
+      <Route
+        path="/verbs"
+        element={
+          <AuthGate>
+            <VerbsScreen />
           </AuthGate>
         }
       />

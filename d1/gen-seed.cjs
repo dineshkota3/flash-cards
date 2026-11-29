@@ -68,16 +68,32 @@ fs.writeFileSync(
   insertRows('app_members', ['email', 'added_at'], memberRows) + '\n',
 )
 
-// -- words (ids preserved; arrays become JSON strings)
+// -- words (ids preserved; arrays become JSON strings; conjugations merged).
+//    Upsert so re-running on an existing DB updates forms without touching
+//    row identity (INSERT OR REPLACE would cascade-delete word_stats rows).
+const conjugations = JSON.parse(fs.readFileSync(path.join(__dirname, 'conjugations.json'), 'utf8'))
+// A dutch infinitive can double as an english loanword row ("eten" = food, "leven" = life);
+// conjugations and verb forms only apply to actual verb rows.
+const isVerbRow = (w) => w.category === 'verb' || w.category === 'separable_verb' || w.english.startsWith('to ')
 const words = load('words')
-const wordRows = words.map((w) => [
-  w.id, q(w.english), q(w.dutch), q(w.category),
-  arr(w.english_alts), arr(w.dutch_alts), arr(w.dutch_past_forms), arr(w.dutch_participle_forms), q(w.created_at),
-])
-fs.writeFileSync(
-  path.join(SEED, '010-words.sql'),
-  insertRows('words', ['id', 'english', 'dutch', 'category', 'english_alts', 'dutch_alts', 'dutch_past_forms', 'dutch_participle_forms', 'created_at'], wordRows) + '\n',
-)
+const wordRows = words.map((w) => {
+  const verb = isVerbRow(w)
+  const c = verb ? conjugations[w.dutch.toLowerCase()] : undefined
+  const pastForms = verb ? w.dutch_past_forms ?? [] : []
+  const partForms = verb ? w.dutch_participle_forms ?? [] : []
+  return [
+    w.id, q(w.english), q(w.dutch), q(w.category),
+    arr(w.english_alts), arr(w.dutch_alts), arr(pastForms), arr(partForms),
+    arr(c?.present ?? []), q(c?.aux ?? 'hebben'), q(w.created_at),
+  ]
+})
+const wordsUpsert = (rows) => rows
+  .map(
+    (r) =>
+      `INSERT INTO words (id, english, dutch, category, english_alts, dutch_alts, dutch_past_forms, dutch_participle_forms, dutch_present_forms, dutch_auxiliary, created_at)\n  VALUES (${r.join(',')})\n  ON CONFLICT(id) DO UPDATE SET english=excluded.english, dutch=excluded.dutch, category=excluded.category,\n    english_alts=excluded.english_alts, dutch_alts=excluded.dutch_alts, dutch_past_forms=excluded.dutch_past_forms,\n    dutch_participle_forms=excluded.dutch_participle_forms, dutch_present_forms=excluded.dutch_present_forms,\n    dutch_auxiliary=excluded.dutch_auxiliary;`,
+  )
+  .join('\n')
+fs.writeFileSync(path.join(SEED, '010-words.sql'), wordsUpsert(wordRows) + '\n')
 
 // -- word_stats (booleans 0/1)
 const stats = load('word_stats')

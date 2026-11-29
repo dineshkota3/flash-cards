@@ -26,6 +26,8 @@ CREATE TABLE words (
   dutch_alts TEXT NOT NULL DEFAULT '[]',
   dutch_past_forms TEXT NOT NULL DEFAULT '[]',
   dutch_participle_forms TEXT NOT NULL DEFAULT '[]',
+  dutch_present_forms TEXT NOT NULL DEFAULT '[]',
+  dutch_auxiliary TEXT NOT NULL DEFAULT 'hebben',
   created_at TEXT NOT NULL
 );
 CREATE UNIQUE INDEX words_unique_pair ON words (lower(english), lower(dutch));

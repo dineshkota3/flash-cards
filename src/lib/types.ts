@@ -20,6 +20,10 @@ export interface Word {
   dutch_past_forms: string[]
   /** Voltooid deelwoord, variants after (empty for non-verbs). */
   dutch_participle_forms: string[]
+  /** Present tense: ik, jij, hij, wij (empty for non-verbs). */
+  dutch_present_forms: string[]
+  /** Perfectum auxiliary: 'hebben' | 'zijn' (non-verbs default 'hebben'). */
+  dutch_auxiliary: string
 }
 
 export interface WordStat {

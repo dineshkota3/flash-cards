@@ -102,10 +102,11 @@ async function route(request: Request, env: Env, segments: string[]): Promise<Re
 
   if (a === 'words' && method === 'GET') {
     const { results } = await env.DB.prepare(
-      'SELECT id, english, dutch, category, english_alts, dutch_alts, dutch_past_forms, dutch_participle_forms FROM words ORDER BY id',
+      'SELECT id, english, dutch, category, english_alts, dutch_alts, dutch_past_forms, dutch_participle_forms, dutch_present_forms, dutch_auxiliary FROM words ORDER BY id',
     ).all<{
       id: number; english: string; dutch: string; category: string;
       english_alts: string; dutch_alts: string; dutch_past_forms: string; dutch_participle_forms: string;
+      dutch_present_forms: string; dutch_auxiliary: string;
     }>()
     const words = (results ?? []).map((w) => ({
       ...w,
@@ -113,6 +114,7 @@ async function route(request: Request, env: Env, segments: string[]): Promise<Re
       dutch_alts: JSON.parse(w.dutch_alts) as string[],
       dutch_past_forms: JSON.parse(w.dutch_past_forms) as string[],
       dutch_participle_forms: JSON.parse(w.dutch_participle_forms) as string[],
+      dutch_present_forms: JSON.parse(w.dutch_present_forms) as string[],
     }))
     return json({ data: words })
   }

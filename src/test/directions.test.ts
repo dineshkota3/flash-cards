@@ -8,6 +8,8 @@ function word(id: number, category: Word['category'], dutch = `nl${id}`): Word {
     english_alts: [], dutch_alts: [],
     dutch_past_forms: category === 'separable_verb' || category === 'verb' || id % 2 === 0 ? ['verlede'] : [],
     dutch_participle_forms: category === 'separable_verb' || category === 'verb' || id % 2 === 0 ? ['geverleerd'] : [],
+    dutch_present_forms: [],
+    dutch_auxiliary: 'hebben',
   }
 }
 
