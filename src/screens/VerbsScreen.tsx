@@ -35,8 +35,7 @@ function ConjugationCard({ word }: { word: Word }) {
         <div className="flex gap-2">
           <dt className="w-[92px] shrink-0 text-iosgray">Past</dt>
           <dd>
-            {pastSg}
-            {pastPl.length > 0 && pastPl[0] !== pastSg && ` · ${pastPl.join(' · ')}`}
+            ik {pastSg} · jij {pastSg} · hij {pastSg} · wij {pastPl}
           </dd>
         </div>
         <div className="flex gap-2">
@@ -52,7 +51,7 @@ function ConjugationCard({ word }: { word: Word }) {
         <div className="flex gap-2">
           <dt className="w-[92px] shrink-0 text-iosgray">Future</dt>
           <dd>
-            ik zal {word.dutch} · wij zullen {word.dutch}
+            ik zal {word.dutch} · jij zult {word.dutch} · hij zal {word.dutch} · wij zullen {word.dutch}
           </dd>
         </div>
       </dl>

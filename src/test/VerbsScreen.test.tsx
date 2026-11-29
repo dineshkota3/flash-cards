@@ -42,6 +42,8 @@ describe('VerbsScreen random flashcards', () => {
     renderVerbs() // random=0 → first verb in the pool
     expect(screen.getByText('werken')).toBeInTheDocument()
     expect(screen.getByText('ik werk · jij werkt · hij werkt · wij werken')).toBeInTheDocument()
+    expect(screen.getByText('ik werkte · jij werkte · hij werkte · wij werkten')).toBeInTheDocument()
+    expect(screen.getByText('ik zal werken · jij zult werken · hij zal werken · wij zullen werken')).toBeInTheDocument()
     expect(screen.getByText('heeft gewerkt')).toBeInTheDocument()
     expect(screen.queryByText('meenemen')).not.toBeInTheDocument()
     expect(screen.getByText('1 of 2 verbs')).toBeInTheDocument()
