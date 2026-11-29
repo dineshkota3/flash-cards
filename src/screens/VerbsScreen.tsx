@@ -3,6 +3,7 @@ import { useApp } from '../context/AppContext'
 import { Screen } from '../components/Screen'
 import { TabBar } from '../components/TabBar'
 import { PrimaryButton } from '../components/PrimaryButton'
+import { shuffle } from '../lib/scheduler'
 import { wordsForDirection, type VerbGroup } from '../lib/directions'
 import type { Word } from '../lib/types'
 
@@ -59,12 +60,13 @@ function ConjugationCard({ word }: { word: Word }) {
   )
 }
 
-const pickRandom = <T,>(items: T[]): T => items[Math.floor(Math.random() * items.length)]
-
 export function VerbsScreen() {
   const { words } = useApp()
   const [filter, setFilter] = useState<Filter>('all')
-  const [currentId, setCurrentId] = useState<number | null>(null)
+  // Shuffle-bag: each cycle deals every verb of the pool exactly once, so no
+  // verb shows more often than another; on exhaustion the deck reshuffles.
+  const [deck, setDeck] = useState<Word[]>([])
+  const [current, setCurrent] = useState<Word | null>(null)
 
   const verbs = useMemo(() => {
     // Dedupe by dutch: beginnen/bellen exist as two deck cards but are one verb.
@@ -75,19 +77,33 @@ export function VerbsScreen() {
       return true
     })
   }, [words, filter])
-  const current = useMemo(() => verbs.find((v) => v.id === currentId), [verbs, currentId])
 
-  // Draw when the pool first fills or the current verb left it (filter change).
+  // New pool (mount, filter change, words refetch): deal a fresh deck.
   useEffect(() => {
-    if (verbs.length > 0 && !verbs.some((v) => v.id === currentId)) {
-      setCurrentId(pickRandom(verbs).id)
+    if (verbs.length === 0) {
+      setCurrent(null)
+      setDeck([])
+      return
     }
-  }, [verbs, currentId])
+    const dealt = shuffle(verbs)
+    setCurrent(dealt[0] ?? null)
+    setDeck(dealt.slice(1))
+  }, [verbs])
 
   function nextVerb() {
-    const pool = verbs.filter((v) => v.id !== currentId)
-    if (pool.length > 0) setCurrentId(pickRandom(pool).id)
+    if (deck.length > 0) {
+      setCurrent(deck[0] ?? null)
+      setDeck(deck.slice(1))
+      return
+    }
+    // Deck exhausted: reshuffle; avoid showing the same verb twice in a row.
+    const dealt = shuffle(verbs)
+    const next = dealt[0]?.id === current?.id ? dealt[1] : dealt[0]
+    setCurrent(next ?? null)
+    setDeck(dealt.filter((w) => w.id !== next?.id))
   }
+
+  const drawn = verbs.length - deck.length
 
   return (
     <>
@@ -110,7 +126,7 @@ export function VerbsScreen() {
             <>
               <ConjugationCard word={current} />
               <p className="text-center text-[13px] text-iosgray">
-                {verbs.findIndex((v) => v.id === current.id) + 1} of {verbs.length} verbs
+                {drawn} of {verbs.length} verbs
               </p>
               <PrimaryButton onClick={nextVerb} disabled={verbs.length <= 1}>
                 Next verb →

@@ -39,32 +39,27 @@ describe('VerbsScreen random flashcards', () => {
   afterEach(() => vi.restoreAllMocks())
 
   it('shows one random verb card with its forms, not the whole list', () => {
-    renderVerbs() // random=0 → first verb in the pool
-    expect(screen.getByText('werken')).toBeInTheDocument()
-    expect(screen.getByText('ik werk · jij werkt · hij werkt · wij werken')).toBeInTheDocument()
-    expect(screen.getByText('ik werkte · jij werkte · hij werkte · wij werkten')).toBeInTheDocument()
-    expect(screen.getByText('ik zal werken · jij zult werken · hij zal werken · wij zullen werken')).toBeInTheDocument()
-    expect(screen.getByText('heeft gewerkt')).toBeInTheDocument()
-    expect(screen.queryByText('meenemen')).not.toBeInTheDocument()
+    renderVerbs() // shuffle with random=0 deals meenemen first
+    expect(screen.getByText('meenemen')).toBeInTheDocument()
+    expect(screen.queryByText('werken')).not.toBeInTheDocument()
+    expect(screen.getByText('heeft meegenomen')).toBeInTheDocument()
     expect(screen.getByText('1 of 2 verbs')).toBeInTheDocument()
   })
 
-  it('next verb draws a different one from the pool', async () => {
+  it('deals every verb exactly once before reshuffling (uniform frequency)', async () => {
     const user = userEvent.setup()
-    renderVerbs() // random=0 → werken
-    await user.click(screen.getByRole('button', { name: 'Next verb →' })) // pool minus werken, random=0 → meenemen
-    expect(screen.getByText('meenemen')).toBeInTheDocument()
-    expect(screen.getByText('heeft meegenomen')).toBeInTheDocument()
-    expect(screen.queryByText('werken')).not.toBeInTheDocument()
+    renderVerbs() // first deal: meenemen
+    await user.click(screen.getByRole('button', { name: 'Next verb →' })) // deck's remaining card: werken
+    expect(screen.getByText('werken')).toBeInTheDocument()
+    expect(screen.queryByText('meenemen')).not.toBeInTheDocument()
     expect(screen.getByText('2 of 2 verbs')).toBeInTheDocument()
   })
 
-  it('the separable filter scopes the random draw', async () => {
+  it('the separable filter scopes the deck', async () => {
     const user = userEvent.setup()
-    renderVerbs() // current = werken (normal)
-    await user.click(screen.getByRole('button', { name: 'Separable' })) // werken leaves the pool → redraw from separables
+    renderVerbs()
+    await user.click(screen.getByRole('button', { name: 'Separable' })) // pool = meenemen only
     expect(screen.getByText('meenemen')).toBeInTheDocument()
-    expect(screen.queryByText('werken')).not.toBeInTheDocument()
     expect(screen.getByText('1 of 1 verbs')).toBeInTheDocument()
   })
 })
