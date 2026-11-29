@@ -35,7 +35,10 @@ function renderVerbs() {
 }
 
 describe('VerbsScreen random flashcards', () => {
-  beforeEach(() => vi.spyOn(Math, 'random').mockReturnValue(0))
+  beforeEach(() => {
+    localStorage.clear()
+    vi.spyOn(Math, 'random').mockReturnValue(0)
+  })
   afterEach(() => vi.restoreAllMocks())
 
   it('shows one random verb card with its forms, not the whole list', () => {
@@ -52,6 +55,20 @@ describe('VerbsScreen random flashcards', () => {
     await user.click(screen.getByRole('button', { name: 'Next verb →' })) // deck's remaining card: werken
     expect(screen.getByText('werken')).toBeInTheDocument()
     expect(screen.queryByText('meenemen')).not.toBeInTheDocument()
+    expect(screen.getByText('2 of 2 verbs')).toBeInTheDocument()
+  })
+
+  it('continues the cycle across visits (persisted bag)', async () => {
+    const user = userEvent.setup()
+    const first = renderVerbs() // meenemen dealt, deck = [werken]
+    expect(screen.getByText('1 of 2 verbs')).toBeInTheDocument()
+    first.unmount()
+    // second visit: the bag is restored, no fresh shuffle, cycle continues
+    renderVerbs()
+    expect(screen.getByText('meenemen')).toBeInTheDocument()
+    expect(screen.getByText('1 of 2 verbs')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Next verb →' }))
+    expect(screen.getByText('werken')).toBeInTheDocument()
     expect(screen.getByText('2 of 2 verbs')).toBeInTheDocument()
   })
 

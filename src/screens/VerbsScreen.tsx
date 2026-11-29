@@ -15,6 +15,8 @@ const FILTERS: { value: Filter; label: string }[] = [
   { value: 'separable', label: 'Separable' },
 ]
 
+const deckKey = (filter: Filter) => `verbs_deck_v1:${filter}`
+
 function ConjugationCard({ word }: { word: Word }) {
   const [ik, jij, hij, wij] = word.dutch_present_forms
   const [pastSg, ...pastPl] = word.dutch_past_forms
@@ -65,6 +67,8 @@ export function VerbsScreen() {
   const [filter, setFilter] = useState<Filter>('all')
   // Shuffle-bag: each cycle deals every verb of the pool exactly once, so no
   // verb shows more often than another; on exhaustion the deck reshuffles.
+  // The bag persists in localStorage so the cycle survives reloads and
+  // visits — 10 verbs today, the cycle continues with unseen ones later.
   const [deck, setDeck] = useState<Word[]>([])
   const [current, setCurrent] = useState<Word | null>(null)
 
@@ -78,17 +82,48 @@ export function VerbsScreen() {
     })
   }, [words, filter])
 
-  // New pool (mount, filter change, words refetch): deal a fresh deck.
+  // Restore the saved bag for this filter; deal a fresh deck when none exists
+  // or the saved one no longer matches the verb pool.
   useEffect(() => {
     if (verbs.length === 0) {
       setCurrent(null)
       setDeck([])
       return
     }
+    const key = deckKey(filter)
+    const byId = new Map(verbs.map((v) => [v.id, v]))
+    try {
+      const raw = localStorage.getItem(key)
+      if (raw) {
+        const { currentId, deckIds } = JSON.parse(raw) as { currentId: number | null; deckIds: number[] }
+        const current = currentId != null ? (byId.get(currentId) ?? null) : null
+        const deck = deckIds.map((id) => byId.get(id)).filter((w): w is Word => !!w)
+        if (current || deck.length > 0) {
+          setCurrent(current ?? deck[0] ?? null)
+          setDeck(current ? deck : deck.slice(1))
+          return
+        }
+      }
+    } catch {
+      // corrupt storage: fall through to a fresh shuffle
+    }
     const dealt = shuffle(verbs)
     setCurrent(dealt[0] ?? null)
     setDeck(dealt.slice(1))
-  }, [verbs])
+  }, [verbs, filter])
+
+  // Persist after every change so the cycle continues across visits.
+  useEffect(() => {
+    if (verbs.length === 0) return
+    try {
+      localStorage.setItem(
+        deckKey(filter),
+        JSON.stringify({ currentId: current?.id ?? null, deckIds: deck.map((w) => w.id) }),
+      )
+    } catch {
+      // storage unavailable: in-memory bag still works for this visit
+    }
+  }, [verbs.length, current, deck, filter])
 
   function nextVerb() {
     if (deck.length > 0) {
