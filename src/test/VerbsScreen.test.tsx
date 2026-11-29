@@ -56,7 +56,7 @@ describe('VerbsScreen random flashcards', () => {
     expect(screen.getByText('meenemen')).toBeInTheDocument()
     expect(screen.getByText('meegenomen')).toBeInTheDocument()
     expect(screen.getByText('ik neem mee · jij neemt mee · hij neemt mee · wij nemen mee')).toBeInTheDocument()
-    expect(screen.getByText('ik ben meegenomen · jij bent meegenomen · hij is meegenomen · wij zijn meegenomen')).toBeInTheDocument()
+    expect(screen.getByText('ik heb meegenomen · jij hebt meegenomen · hij heeft meegenomen · wij hebben meegenomen')).toBeInTheDocument()
     expect(screen.queryByText('werken')).not.toBeInTheDocument()
     expect(screen.getByText('2 of 2 verbs')).toBeInTheDocument()
   })
