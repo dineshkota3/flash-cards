@@ -1,7 +1,6 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { TabBar } from '../components/TabBar'
 import { GRAMMAR_TOPICS } from '../lib/grammatica'
-import { TRANSCRIPTS } from '../lib/grammatica-transcripts'
 
 /** Reading notes: one page per grammar section of the A2 writing course. */
 export function GrammaticaScreen() {
@@ -84,17 +83,36 @@ export function GrammarTopicScreen() {
               </li>
             ))}
           </ul>
-          {TRANSCRIPTS[topic.id] && (
+          {topic.table && (
             <>
-              <h3 className="mt-5 text-[13px] font-semibold uppercase tracking-wide text-iosgray">
-                Video transcript
-              </h3>
-              <p className="mt-2 rounded-xl bg-ioscard p-4 text-[14px] leading-relaxed shadow-sm ring-1 ring-black/5">
-                {TRANSCRIPTS[topic.id]}
-              </p>
-              <p className="mt-1 text-[12px] text-iosgray">
-                Auto-generated captions from the course video — imperfect transcription.
-              </p>
+              <h3 className="mt-5 text-[13px] font-semibold uppercase tracking-wide text-iosgray">Table</h3>
+              <div className="mt-2 overflow-x-auto rounded-xl ring-1 ring-black/5">
+                <table className="w-full border-collapse text-[14px]">
+                  <thead>
+                    <tr>
+                      {topic.table.headers.map((h) => (
+                        <th key={h} className="bg-iosgray/10 px-3 py-2 text-left font-semibold">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {topic.table.rows.map((row, i) => (
+                      <tr key={i} className="border-t border-black/5">
+                        {row.map((cell, j) => (
+                          <td
+                            key={j}
+                            className={`px-3 py-2 ${j === 0 ? 'font-medium text-iosgray' : ''}`}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </>
           )}
           <div className="mt-6 flex items-center justify-between gap-2 border-t border-black/5 pt-4">

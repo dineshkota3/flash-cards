@@ -2,12 +2,18 @@
 // InburgeringOnline "Writing A2 → B: Grammatica" course; examples are drawn
 // from that course's exercises).
 
+export interface GrammarTable {
+  headers: string[]
+  rows: string[][]
+}
+
 export interface GrammarTopic {
   id: string
   title: string
   intro: string
   rules: string[]
   examples: string[]
+  table?: GrammarTable
 }
 
 export const GRAMMAR_TOPICS: GrammarTopic[] = [
@@ -23,10 +29,17 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       'Languages take het: het Nederlands, het Engels.',
       'Most words starting with ge- take het: het gezin, het gebouw.',
       'Words ending in -ing, -heid, -nis, -schap take de: de opleiding, de mogelijkheid.',
-      'Professions take de: de docent, de doctor.',
-      'For everything else, memorise the article with the word.',
+      'Professions take de: de docent, de dokter.',
+            'For everything else, memorise the article with the word.',
+      'Adjective + -e everywhere EXCEPT after een + het-word: een mooi boek (het), maar een mooie fiets (de), de mooie fiets, mooie fietsen.',
     ],
-    examples: ['de tafel → de tafels', 'het boek → de boeken', 'het meisje (diminutief)', 'de opleiding (-ing)', 'het fietsen (infinitief)'],
+    examples: [
+      'de tafel → de tafels',
+      'het boek → de boeken',
+      'het meisje (diminutief)',
+      'de opleiding (-ing)',
+      'het fietsen (infinitief)',
+    ],
   },
   {
     id: 'pronomina-subject',
@@ -34,45 +47,60 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
     intro:
       'Subject pronouns replace the person or thing doing the action. Match the pronoun to the person: one man = hij, one woman = zij, a group = zij/wij, talking TO someone = jij/jullie/u.',
     rules: [
-      'ik (I) · jij / je (you, informal) · u (you, formal) · hij (he) · zij / ze (she) · het (it)',
-      'wij / we (we) · jullie (you, plural) · zij / ze (they)',
       'One name or one person = hij/zij. Two or more names = wij/zij (plural).',
-      'u takes the same verb form as hij (u komt), jullie takes the plural form (jullie komen).',
+            'u takes the same verb form as hij (u komt); jullie takes the plural form (jullie komen).',
+      'wij/we and zij/ze are the same words: wij/zij are STRESSED (emphasis), we/ze is everyday speech — both always correct.',
     ],
     examples: [
       'Dat is Prajeet. Hij komt uit India.',
       'Mijn naam is Berry. Ik kom uit Nederland.',
       'Ik zie daar Lucie en Chantalle. Zij komen uit Frankrijk.',
-      'Hoi Ali, hoi Farah. Waar komen jullie vandaan?',
       'Goedemorgen meneer De Koning. Waar komt u vandaan?',
     ],
+    table: {
+      headers: ['Person', 'Singular', 'Plural'],
+      rows: [
+        ['1st person', 'ik', 'wij / we'],
+        ['2nd person', 'jij / je · u (formal)', 'jullie'],
+        ['3rd person', 'hij · zij · het', 'zij / ze'],
+      ],
+    },
   },
   {
     id: 'pronomina-possessief',
     title: 'PRONOMEN — Possessief',
-    intro: 'Possessive pronouns say who something belongs to: mijn, jouw, zijn, haar, ons/onze, jullie, hun.',
+    intro: 'Possessive pronouns say who something belongs to.',
     rules: [
-      'ik → mijn · jij → jouw (short: je) · hij → zijn · zij → haar',
-      'wij → ons / onze · jullie → jullie · zij (plural) → hun',
-      'ons before a het-word (ons huis) · onze before a de-word or a plural (onze fiets, onze kinderen).',
+      'ons before a het-word (ons huis); onze before a de-word or a plural (onze fiets, onze kinderen).',
+            'jouw is often shortened to je — both are correct; je is the everyday form.',
+      'uw is the FORMAL possessive of jouw: Meneer De Koning, uw suite.',
+      'ons/onze: ons before a het-word (ons huis), onze before a de-word or plural (onze fiets, onze kinderen).',
       'After a name you also use a possessive: Berry en zijn vrouw.',
     ],
     examples: [
-      'Hoi Ali en Farah, wat is jouw adres?',
+      'Wat is jouw adres?',
       'Dat is Berry en zijn vrouw heet Samantha.',
-      'Ik ben Yuki, mijn man heet Hiro en onze dochter heet Miki.',
       'Berry en Samantha zijn met hun vrienden in het café.',
       'Meneer De Koning, uw suite is op de tweede verdieping.',
     ],
+    table: {
+      headers: ['Person', 'Singular', 'Plural'],
+      rows: [
+        ['1st person', 'mijn', 'ons / onze'],
+        ['2nd person', 'jouw / je · uw (formal)', 'jullie'],
+        ['3rd person', 'zijn · haar', 'hun'],
+      ],
+    },
   },
   {
     id: 'pronomina-object',
     title: 'PRONOMEN — Object',
-    intro: 'Object pronouns replace the person or thing receiving the action: mij, jouw, hem, haar, ons, jullie, hen.',
+    intro: 'Object pronouns replace the person or thing receiving the action. They stand after the verb or preposition.',
     rules: [
-      'ik → mij (me) · jij → jou (je) · hij → hem · zij → haar',
-      'wij → ons · jullie → jullie · zij (plural) → hen',
-      'Object pronouns stand after the verb or preposition: Ik zie haar. Ik kan ze nergens vinden.',
+      'Ik zie haar. · Ik kan ze nergens vinden.',
+      'After a preposition: voor mij, met hem, naar ons.',
+      'mij/me and jou/je: stressed vs unstressed — both correct (me/je is everyday speech).',
+      'hun/hen: formal standard is hen (direct object) and hun (indirect), but informal Dutch uses hun everywhere.',
     ],
     examples: [
       'Hoi Ali, mag ik jou iets vragen?',
@@ -80,30 +108,54 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       'We hebben een vraag. Wie kan ons helpen?',
       'Ik moet naar zaal 2.3 maar ik kan hem niet vinden.',
     ],
+    table: {
+      headers: ['Person', 'Singular', 'Plural'],
+      rows: [
+        ['1st person', 'mij', 'ons'],
+        ['2nd person', 'jou / je · u (formal)', 'jullie'],
+        ['3rd person', 'hem · haar', 'hen'],
+      ],
+    },
   },
   {
     id: 'verbum-regular',
     title: 'VERBUM — Regular (present tense)',
-    intro: 'The present tense is built from the stem (infinitive minus -en).',
+    intro: 'The present tense is built from the stem (infinitive minus -en): werken → werk.',
     rules: [
-      'ik = stem (werken → ik werk)',
-      'jij / hij / zij / u = stem + t (jij werkt, hij werkt)',
-      'wij / jullie / zij (plural) = full infinitive (wij werken)',
-      'If the stem ends in -t, jij/hij add nothing extra: hij zet, hij kost.',
-      'Question order: Verb + subject? (Waar kom jij vandaan? / Kom jij vandaag?)',
+      'ik = stem · jij/hij/u = stem + t · wij/jullie/zij = full infinitive.',
+      'If the stem already ends in -t, add nothing: hij zet, hij kost.',
+      'Questions invert verb and subject: Waar kom jij vandaan?',
     ],
     examples: ['Ik werk thuis. · Jij werkt in de supermarkt.', 'Wij beginnen om negen uur.', 'Hij zet de tas op de tafel.'],
+    table: {
+      headers: ['Person', 'werken', 'zetten'],
+      rows: [
+        ['1st person sg — ik', 'werk', 'zet'],
+        ['2nd person sg — jij/u', 'werkt', 'zet'],
+        ['3rd person sg — hij', 'werkt', 'zet'],
+        ['1st person pl — wij', 'werken', 'zetten'],
+        ['2nd person pl — jullie', 'werken', 'zetten'],
+        ['3rd person pl — zij', 'werken', 'zetten'],
+      ],
+    },
   },
   {
     id: 'verbum-hebben-zijn',
     title: 'VERBUM — Hebben / Zijn',
     intro: 'hebben (to have) and zijn (to be) are irregular — memorise them; you need them constantly, also for the perfectum.',
-    rules: [
-      'hebben: ik heb · jij hebt · hij heeft · wij hebben',
-      'zijn: ik ben · jij bent · hij is · wij zijn',
-      'Hoe gaat het? — Het gaat goed. (zijn in questions)',
-    ],
-    examples: ['Ik heb een vraag.', 'Hij heeft bruin haar.', 'Wij zijn met vrienden in het café.', 'Mijn verjaardag is in oktober.'],
+    rules: ['Hoe gaat het? — Het gaat goed. (zijn in questions)', 'Mijn verjaardag is in oktober.'],
+    examples: ['Ik heb een vraag.', 'Hij heeft bruin haar.', 'Wij zijn met vrienden in het café.'],
+    table: {
+      headers: ['Person', 'hebben', 'zijn'],
+      rows: [
+        ['1st person sg — ik', 'heb', 'ben'],
+        ['2nd person sg — jij/u', 'hebt', 'bent'],
+        ['3rd person sg — hij', 'heeft', 'is'],
+        ['1st person pl — wij', 'hebben', 'zijn'],
+        ['2nd person pl — jullie', 'hebben', 'zijn'],
+        ['3rd person pl — zij', 'hebben', 'zijn'],
+      ],
+    },
   },
   {
     id: 'verbum-modalaal',
@@ -111,18 +163,27 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
     intro:
       'Modal verbs (kunnen, moeten, willen, mogen, zullen) come first in the sentence; the other verb goes to the END as a full infinitive.',
     rules: [
-      'kunnen = can · moeten = must/have to · willen = want to · mogen = may/be allowed to · zullen = will (future/promise)',
       'Structure: subject + MODAL + rest + INFINITIVE at the end.',
-      'Irregular present: ik kan, jij kunt, hij kan · ik wil, jij wil, hij wil · ik mag, jij mag',
-      'Formal: u moet / u kunt (same as hij).',
+      'kunnen = can · moeten = must · willen = want to · mogen = may · zullen = will.',
+      'Formal u takes the same form as hij: u moet, u kunt.',
     ],
     examples: [
       'Hij kan goed Engels spreken.',
       'Jullie moeten naar school gaan.',
       'Ik wil een biertje drinken.',
       'Wij mogen vanavond feest vieren.',
-      'U moet de rekening betalen.',
     ],
+    table: {
+      headers: ['Person', 'kunnen', 'moeten', 'willen', 'mogen', 'zullen'],
+      rows: [
+        ['1st sg — ik', 'kan', 'moet', 'wil', 'mag', 'zal'],
+        ['2nd sg — jij/u', 'kunt', 'moet', 'wil', 'mag', 'zult'],
+        ['3rd sg — hij', 'kan', 'moet', 'wil', 'mag', 'zal'],
+        ['1st pl — wij', 'kunnen', 'moeten', 'willen', 'mogen', 'zullen'],
+        ['2nd pl — jullie', 'kunnen', 'moeten', 'willen', 'mogen', 'zullen'],
+        ['3rd pl — zij', 'kunnen', 'moeten', 'willen', 'mogen', 'zullen'],
+      ],
+    },
   },
   {
     id: 'sentence-structure',
@@ -130,33 +191,49 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
     intro:
       'A basic sentence is Subject + Verb + the Rest. The Rest has its own order: TIME comes first, then PLACE, then the other details (manner, with whom…).',
     rules: [
-      'Subject + Verb + TIME + PLACE + rest: Hij werkt in de supermarkt met zijn beste vriend.',
+      'Hij werkt in de supermarkt met zijn beste vriend. (place before rest)',
       'De man luistert om acht uur naar de radio. (time first)',
-      'Het meisje slaapt op de kamer met haar zusje. (place, then with whom)',
-      'Wij geven aan een goede vriend een groot cadeau.',
+      'Questions invert verb and subject.',
     ],
     examples: [
       'Ik eet vanavond met mijn vrienden. (time)',
       'Jullie beginnen om zes uur met eten.',
       'Ik woon al twee jaar in een dorp.',
     ],
+    table: {
+      headers: ['Position', 'Example'],
+      rows: [
+        ['Subject', 'Ik'],
+        ['Verb', 'eet'],
+        ['Time', 'vanavond'],
+        ['Place', 'thuis'],
+        ['Rest (manner, with whom…)', 'met mijn vrienden'],
+      ],
+    },
   },
   {
     id: 'inversie',
     title: 'Inversie',
     intro:
-      'If the sentence starts with something other than the subject (time, place…), the VERB must still be the SECOND word — the subject moves after the verb. This is inversion.',
+      'If the sentence starts with something other than the subject (time, place…), the VERB must still be the SECOND word — the subject moves after the verb.',
     rules: [
-      'Vanavond + zal + ik + … (verb stays in position 2)',
+      'Vanavond + zal + ik + … (verb stays in position 2).',
       'The starting phrase gets a comma in writing: Morgen, werk ik de hele dag thuis.',
       'Questions work the same way: verb first, then subject.',
     ],
     examples: [
       'Vanavond zal ik met mijn vrienden eten.',
       'In de zomer is hij altijd in Frankrijk.',
-      'Morgen werk ik de hele dag thuis.',
       'Op zaterdag wil ik naar een concert gaan.',
     ],
+    table: {
+      headers: ['Position 1', 'Verb', 'Subject', 'Rest'],
+      rows: [
+        ['Vanavond', 'zal', 'ik', 'met mijn vrienden eten'],
+        ['Morgen', 'werk', 'ik', 'de hele dag thuis'],
+        ['In oktober', 'is', 'het', 'mijn verjaardag'],
+      ],
+    },
   },
   {
     id: 'verbum-perfectum',
@@ -165,16 +242,28 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       'The perfectum talks about the past: hebben or zijn + participle, and the participle stands at the END of the sentence.',
     rules: [
       'Regular participles: ge- + stem + t (werken → gewerkt) or ge- + stem + d (horen → gehoord) — the same t-kofschip rule as the past tense.',
-      'Motion or change of state verbs take zijn: zijn (geweest), gaan (gegaan), komen (gekomen), verhuizen (verhuisd).',
-      'All other verbs take hebben.',
-      'Structure: subject + heb/ben + rest + PARTICLE at the end.',
+      'Motion or change of state verbs take zijn: zijn → geweest, gaan → gegaan, komen → gekomen, verhuizen → verhuisd.',
+            'All other verbs take hebben.',
+      'A few verbs accept BOTH: rennen, vluchten, klimmen (heeft gerend / is gerend — both correct).',
+      'willen in the past: wilde/wilden or wou/wouden — both spellings are correct.',
+      'Structure: subject + heb/ben + rest + PARTICIPLE at the end.',
     ],
     examples: [
       'Ik heb niet zo lang voor mijn examen gestudeerd.',
       'Ik heb vandaag een uur naar de Nederlandse radio geluisterd.',
-      'We hebben in het café een cappuccino besteld.',
       'Jeffry is vorige week van Amsterdam naar Haarlem verhuisd.',
     ],
+    table: {
+      headers: ['Person', 'hebben + gewerkt', 'zijn + gegaan'],
+      rows: [
+        ['1st person sg — ik', 'ik heb gewerkt', 'ik ben gegaan'],
+        ['2nd person sg — jij/u', 'jij hebt gewerkt', 'jij bent gegaan'],
+        ['3rd person sg — hij', 'hij heeft gewerkt', 'hij is gegaan'],
+        ['1st person pl — wij', 'wij hebben gewerkt', 'wij zijn gegaan'],
+        ['2nd person pl — jullie', 'jullie hebben gewerkt', 'jullie zijn gegaan'],
+        ['3rd person pl — zij', 'zij hebben gewerkt', 'zij zijn gegaan'],
+      ],
+    },
   },
   {
     id: 'verbum-separabel',
@@ -182,16 +271,25 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
     intro:
       'Separable verbs (meenemen, opbellen, uitstappen…) split in the sentence: the verb goes in position 2, the particle goes to the END.',
     rules: [
-      'Present: Ik stap altijd bij de Herenstraat uit. · Wij doen met het evenement mee.',
-      "The middle parts (time, place) stand between the verb and the particle: Ik neem 's ochtends mijn broodje mee.",
+      'The middle parts (time, place) stand between the verb and the particle: Ik neem mijn broodje mee.',
       'In the perfectum the particle wraps around ge-: meegenomen, opgebeld, ingestapt.',
       'Questions: Hoe laat spreken wij morgen af?',
     ],
     examples: [
       'Hij belt in de avond altijd zijn broer op.',
       'Zij leveren morgen de opdracht in.',
-      "Kom je 's ochtends of 's middags op Schiphol aan?",
+      'Kom je ' + "'s" + ' ochtends of ' + "'s" + ' middags op Schiphol aan?',
     ],
+    table: {
+      headers: ['Form', 'meenemen', 'opbellen'],
+      rows: [
+        ['Infinitive', 'meenemen', 'opbellen'],
+        ['Present (ik)', 'ik neem mee', 'ik bel op'],
+        ['Present (jij)', 'jij neemt mee', 'jij belt op'],
+        ['Present (wij)', 'wij nemen mee', 'wij bellen op'],
+        ['Perfectum', 'heeft meegenomen', 'heeft opgebeld'],
+      ],
+    },
   },
   {
     id: 'conjuncties-1',
@@ -214,17 +312,14 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
     id: 'conjuncties-2',
     title: 'Conjuncties 2',
     intro:
-      'The second set of conjunctions (omdat, dat, als, terwijl…) push the verb of that clause to the END of the clause — the opposite of Conjuncties 1.',
+      'The second set of conjunctions (omdat, dat, als…) push the verb of that clause to the END of the clause — the opposite of Conjuncties 1.',
     rules: [
       'omdat = because (reason): Ik blijf thuis, omdat ik ziek ben. (verb ben at the end)',
       'dat = that: Ik denk dat hij vandaag komt.',
       'als = if/when: Als ik tijd heb, ga ik met je mee.',
       'In the main clause the word order stays normal.',
     ],
-    examples: [
-      'Ik blijf thuis, omdat ik ziek ben.',
-      'Ik denk dat hij vandaag komt.',
-    ],
+    examples: ['Ik blijf thuis, omdat ik ziek ben.', 'Ik denk dat hij vandaag komt.'],
   },
   {
     id: 'pluralis',
@@ -241,23 +336,40 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       'Ik heb een tafel → ik heb twee tafels.',
       'Ik heb een buurman → ik heb twee buren.',
     ],
+    table: {
+      headers: ['Rule', 'Singular', 'Plural'],
+      rows: [
+        ['drop one vowel', 'boot · school · tomaat', 'boten · scholen · tomaten'],
+        ['double consonant', 'bal · mat · pot', 'ballen · matten · potten'],
+        ['mixed vowels (no doubling)', 'boek · wiel', 'boeken · wielen'],
+        ['-je → -s', 'kopje', 'kopjes'],
+      ],
+    },
   },
   {
     id: 'comparatief-superlatief',
     title: 'Comperatief / Superlatief',
-    intro: 'Comparative (-r than…) compares two things; superlative (-st, the most) says which one tops the list.',
+    intro: 'Comparative (-r, than…) compares two things; superlative (-st, the most) says which one tops the list.',
     rules: [
       'Comparative: adjective + r + dan (groot → groter dan · snel → sneller dan).',
-      'Superlative: adjective + st (groot → grootst · snel → snelst), usually with de/het: de grootste.',
-      'Irregular: goed → beter → best · veel → meer → meest · weinig → minder → minst.',
-      'Adjectives ending in -d/-t add -r/-st with doubling: koud → kouder, maar: dik → dikker.',
+      'Superlative: adjective + st, usually with de/het: de grootste.',
+      'Spelling: koud → kouder (extra r after d), dik → dikker.',
     ],
     examples: [
       'Mijn zus is langer dan mijn broer.',
       'Zeven uur huiswerk per dag is meer.',
-      'Een diamant is duurder.',
       'Australië is nog verder weg.',
     ],
+    table: {
+      headers: ['Adjective', 'Comparatief', 'Superlatief'],
+      rows: [
+        ['groot', 'groter', 'grootst'],
+        ['snel', 'sneller', 'snelst'],
+        ['goed', 'beter', 'best'],
+        ['veel', 'meer', 'meest'],
+        ['weinig', 'minder', 'minst'],
+      ],
+    },
   },
   {
     id: 'negatie',
@@ -266,27 +378,23 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
     rules: [
       'geen + noun without an article: Ik heb geen geld. · Hij heeft geen tijd.',
       'niet for verbs, adjectives, and definite nouns: Ik werk niet. · Het is niet duur. · Ik drink de koffie niet.',
-      'niet usually stands after the direct object / rest, and before preposition phrases: Ik ga niet naar het feest.',
+      'niet usually stands after the rest, and before preposition phrases: Ik ga niet naar het feest.',
     ],
-    examples: [
-      'Ik heb geen geld.',
-      'Ik werk niet op zaterdag.',
-      'Dit is niet mijn fiets.',
-    ],
+    examples: ['Ik heb geen geld.', 'Ik werk niet op zaterdag.', 'Dit is niet mijn fiets.'],
   },
   {
     id: 'demonstratief',
     title: 'Demonstratief — dit · deze · dat · die',
     intro: 'Demonstratives point at something: near (hier) vs far (daar), and de-word vs het-word.',
-    rules: [
-      'de-word + hier → deze: deze tafel · de-word + daar → die: die tafel.',
-      'het-word + hier → dit: dit boek · het-word + daar → dat: dat boek.',
-      'Plurals always take deze/die (de-words): deze boeken · die tafels.',
-    ],
-    examples: [
-      'de tafel (hier) → deze tafel',
-      'het boek (daar) → dat boek',
-      "de collega's (hier) → deze collega's",
-    ],
+    rules: ['Plurals always take deze/die (de-words): deze boeken · die tafels.'],
+    examples: ['deze wijk (de, hier)', 'die taalcursus (de, daar)', 'dit geld (het, hier)', 'dat buurthuis (het, daar)'],
+    table: {
+      headers: ['Noun type', 'hier (near)', 'daar (far)'],
+      rows: [
+        ['de-word', 'deze', 'die'],
+        ['het-word', 'dit', 'dat'],
+        ['plural', 'deze', 'die'],
+      ],
+    },
   },
 ]
