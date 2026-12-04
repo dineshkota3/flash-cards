@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { TabBar } from '../components/TabBar'
 import { GRAMMAR_TOPICS } from '../lib/grammatica'
+import { TRANSCRIPTS } from '../lib/grammatica-transcripts'
 
 /** Reading notes: one page per grammar section of the A2 writing course. */
 export function GrammaticaScreen() {
@@ -83,6 +84,19 @@ export function GrammarTopicScreen() {
               </li>
             ))}
           </ul>
+          {TRANSCRIPTS[topic.id] && (
+            <>
+              <h3 className="mt-5 text-[13px] font-semibold uppercase tracking-wide text-iosgray">
+                Video transcript
+              </h3>
+              <p className="mt-2 rounded-xl bg-ioscard p-4 text-[14px] leading-relaxed shadow-sm ring-1 ring-black/5">
+                {TRANSCRIPTS[topic.id]}
+              </p>
+              <p className="mt-1 text-[12px] text-iosgray">
+                Auto-generated captions from the course video — imperfect transcription.
+              </p>
+            </>
+          )}
           <div className="mt-6 flex items-center justify-between gap-2 border-t border-black/5 pt-4">
             {prev ? (
               <button onClick={() => navigate(`/grammar/${prev.id}`)} className="text-[15px] text-iosblue">
