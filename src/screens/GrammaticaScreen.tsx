@@ -62,7 +62,7 @@ export function GrammarTopicScreen() {
           </button>
           <span className="text-[13px] text-iosgray">{`${index + 1}/${GRAMMAR_TOPICS.length}`}</span>
         </header>
-        <div className="flex-1 overflow-y-auto pb-28">
+        <div className="flex-1 overflow-y-auto pb-36">
           <h1 className="text-[24px] font-bold">{topic.title}</h1>
           <p className="mt-2 text-[15px] leading-relaxed text-iosgray">{topic.intro}</p>
           <ul className="mt-4 space-y-2">

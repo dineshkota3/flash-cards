@@ -19,7 +19,7 @@ export function Screen({
         <h1 className="text-[34px] font-bold leading-tight">{title}</h1>
         {right}
       </header>
-      <main className="flex-1 overflow-y-auto px-5 pb-24">{children}</main>
+      <main className="flex-1 overflow-y-auto px-5 pb-32">{children}</main>
     </div>
   )
 }
