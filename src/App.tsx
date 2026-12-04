@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { AuthGate } from './components/AuthGate'
 import { BoxWordsScreen } from './screens/BoxWordsScreen'
+import { GrammaticaScreen, GrammarTopicScreen } from './screens/GrammaticaScreen'
 import { HomeScreen } from './screens/HomeScreen'
 import { LoginScreen } from './screens/LoginScreen'
 import { QuizScreen } from './screens/QuizScreen'
@@ -33,6 +34,22 @@ export default function App() {
         element={
           <AuthGate>
             <VerbsScreen />
+          </AuthGate>
+        }
+      />
+      <Route
+        path="/grammar"
+        element={
+          <AuthGate>
+            <GrammaticaScreen />
+          </AuthGate>
+        }
+      />
+      <Route
+        path="/grammar/:topicId"
+        element={
+          <AuthGate>
+            <GrammarTopicScreen />
           </AuthGate>
         }
       />
