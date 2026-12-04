@@ -72,10 +72,18 @@ fs.writeFileSync(
 //    Upsert so re-running on an existing DB updates forms without touching
 //    row identity (INSERT OR REPLACE would cascade-delete word_stats rows).
 const conjugations = JSON.parse(fs.readFileSync(path.join(__dirname, 'conjugations.json'), 'utf8'))
+// Curated word overrides (data/word-overrides.json equivalent, D1 era): merges
+// corrected meanings/alternates on top of the frozen InsForge export.
+const overrides = JSON.parse(fs.readFileSync(path.join(__dirname, 'word-overrides.json'), 'utf8')).overrides
 // A dutch infinitive can double as an english loanword row ("eten" = food, "leven" = life);
 // conjugations and verb forms only apply to actual verb rows.
 const isVerbRow = (w) => w.category === 'verb' || w.category === 'separable_verb' || w.english.startsWith('to ')
-const words = load('words')
+const words = load('words').map((w) => {
+  const hit = overrides.find(
+    (o) => o.match.english.toLowerCase() === w.english.toLowerCase() && o.match.dutch.toLowerCase() === w.dutch.toLowerCase(),
+  )
+  return hit ? { ...w, ...hit.set } : w
+})
 const wordRows = words.map((w) => {
   const verb = isVerbRow(w)
   const c = verb ? conjugations[w.dutch.toLowerCase()] : undefined

@@ -115,7 +115,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const uid = user.id
     setDataLoading(true)
     async function bootstrap() {
-      const cached = loadWordsCache('static-v4')
+      const cached = loadWordsCache('static-v5')
       if (cached) {
         setWords(cached)
       }
@@ -124,7 +124,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (!error) {
           const fetched = (data ?? []) as Word[]
           setWords(fetched)
-          saveWordsCache('static-v4', fetched)
+          saveWordsCache('static-v5', fetched)
         }
       }
       await refreshStats()

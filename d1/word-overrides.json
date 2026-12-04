@@ -1,0 +1,24 @@
+{
+  "overrides": [
+    {
+      "comment": "pak = any suit, not just business suits",
+      "match": { "english": "business suit", "dutch": "pak" },
+      "set": { "english": "suit", "english_alts": ["business suit"] }
+    },
+    {
+      "comment": "accept British spelling realise",
+      "match": { "english": "to realize", "dutch": "realiseren" },
+      "set": { "english_alts": ["realize", "realise"] }
+    },
+    {
+      "comment": "accept British spelling organise",
+      "match": { "english": "to organize", "dutch": "organiseren" },
+      "set": { "english_alts": ["organise"] }
+    },
+    {
+      "comment": "accept British spelling organisation",
+      "match": { "english": "organization", "dutch": "organisatie" },
+      "set": { "english_alts": ["organisation"] }
+    }
+  ]
+}
