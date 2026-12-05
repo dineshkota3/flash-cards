@@ -28,3 +28,4 @@ d1/export/
 d1/seed/
 .dev.vars
 .wrangler/
+scripts/*.tmp.mjs
