@@ -8,9 +8,14 @@ const tabs = [
   { to: '/stats', label: 'Stats' },
 ]
 
+/**
+ * In-flow bottom bar (not fixed): screens are h-full flex columns, so the bar
+ * reserves its own height and content can never scroll behind it — regardless
+ * of safe-area insets or mobile viewport quirks.
+ */
 export function TabBar() {
   return (
-    <nav className="pb-safe fixed inset-x-0 bottom-0 border-t border-black/5 bg-white/90 backdrop-blur">
+    <nav className="border-t border-black/5 bg-white pb-safe">
       <div className="mx-auto flex w-full max-w-[26rem]">
         {tabs.map((tab) => (
           <NavLink

@@ -213,7 +213,7 @@ export function QuizScreen() {
   const progress = Math.round((index / queue.length) * 100)
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-[26rem] flex-col px-5">
+    <div className="mx-auto flex min-h-0 w-full max-w-[26rem] flex-1 flex-col px-5">
       <div className="pt-safe">
         <div className="flex items-center justify-between py-3">
           <button onClick={() => navigate('/')} className="text-[15px] text-iosblue">

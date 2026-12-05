@@ -67,7 +67,7 @@ export function LoginScreen() {
   if (user) return <Navigate to="/" replace />
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-[26rem] flex-col justify-center px-8">
+    <div className="mx-auto flex min-h-0 w-full max-w-[26rem] flex-1 flex-col justify-center px-8">
       <div className="mb-10 text-center">
         <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-3xl bg-nl text-4xl font-bold text-white">
           NL

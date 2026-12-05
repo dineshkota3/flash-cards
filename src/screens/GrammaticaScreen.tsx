@@ -7,7 +7,7 @@ export function GrammaticaScreen() {
   const navigate = useNavigate()
   return (
     <>
-      <div className="mx-auto flex h-full w-full max-w-[26rem] flex-col px-5">
+      <div className="mx-auto flex min-h-0 w-full max-w-[26rem] flex-1 flex-col px-5">
         <header className="pt-safe px-1 pb-2">
           <h1 className="text-[28px] font-bold">Grammatica</h1>
           <p className="mt-0.5 text-[14px] text-iosgray">
@@ -55,14 +55,14 @@ export function GrammarTopicScreen() {
 
   return (
     <>
-      <div className="mx-auto flex h-full w-full max-w-[26rem] flex-col px-5">
+      <div className="mx-auto flex min-h-0 w-full max-w-[26rem] flex-1 flex-col px-5">
         <header className="pt-safe flex items-center justify-between px-1 pb-2">
           <button onClick={() => navigate('/grammar')} className="text-[15px] text-iosblue">
             ‹ Grammatica
           </button>
           <span className="text-[13px] text-iosgray">{`${index + 1}/${GRAMMAR_TOPICS.length}`}</span>
         </header>
-        <div className="flex-1 overflow-y-auto pb-36">
+        <div className="flex-1 overflow-y-auto pb-6">
           <h1 className="text-[24px] font-bold">{topic.title}</h1>
           <p className="mt-2 text-[15px] leading-relaxed text-iosgray">{topic.intro}</p>
           <ul className="mt-4 space-y-2">
