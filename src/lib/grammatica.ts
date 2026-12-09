@@ -50,6 +50,7 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       'One name or one person = hij/zij. Two or more names = wij/zij (plural).',
             'u takes the same verb form as hij (u komt); jullie takes the plural form (jullie komen).',
       'wij/we and zij/ze are the same words: wij/zij are STRESSED (emphasis), we/ze is everyday speech — both always correct.',
+      'Things take their pronoun from the ARTICLE: de-words → hij, het-words → het, plurals → ze. De fiets? Hij is duur. Het boek? Het is leuk.',
     ],
     examples: [
       'Dat is Prajeet. Hij komt uit India.',
@@ -62,7 +63,9 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       rows: [
         ['1st person', 'ik', 'wij / we'],
         ['2nd person', 'jij / je · u (formal)', 'jullie'],
-        ['3rd person', 'hij · zij · het', 'zij / ze'],
+        ['3rd person (people)', 'hij · zij / ze', 'zij / ze'],
+        ['3rd person — de-words', 'hij', 'ze'],
+        ['3rd person — het-words', 'het', 'ze'],
       ],
     },
   },
@@ -71,7 +74,8 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
     title: 'PRONOMEN — Possessief',
     intro: 'Possessive pronouns say who something belongs to.',
     rules: [
-      'ons before a het-word (ons huis); onze before a de-word or a plural (onze fiets, onze kinderen).',
+            'ons before a het-word (ons huis); onze before a de-word or a plural (onze fiets, onze kinderen).',
+      'Things also take zijn: De tafel? Zijn poot is kapot.',
             'jouw is often shortened to je — both are correct; je is the everyday form.',
       'uw is the FORMAL possessive of jouw: Meneer De Koning, uw suite.',
       'ons/onze: ons before a het-word (ons huis), onze before a de-word or plural (onze fiets, onze kinderen).',
@@ -88,7 +92,8 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       rows: [
         ['1st person', 'mijn', 'ons / onze'],
         ['2nd person', 'jouw / je · uw (formal)', 'jullie'],
-        ['3rd person', 'zijn · haar', 'hun'],
+        ['3rd person (people)', 'zijn (he) · haar (she)', 'hun'],
+        ['3rd person — things (de/het-words)', 'zijn', 'hun'],
       ],
     },
   },
@@ -100,7 +105,8 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       'Ik zie haar. · Ik kan ze nergens vinden.',
       'After a preposition: voor mij, met hem, naar ons.',
       'mij/me and jou/je: stressed vs unstressed — both correct (me/je is everyday speech).',
-      'hun/hen: formal standard is hen (direct object) and hun (indirect), but informal Dutch uses hun everywhere.',
+      'Things take their pronoun from the ARTICLE: de-words → hem, het-words → het, plurals → ze.',
+      'hun/hen: formal standard is hen (direct object) and hun (indirect), but informal Dutch uses ze or hun everywhere.',
     ],
     examples: [
       'Hoi Ali, mag ik jou iets vragen?',
