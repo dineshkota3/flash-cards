@@ -117,9 +117,11 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
     table: {
       headers: ['Person', 'Singular', 'Plural'],
       rows: [
-        ['1st person', 'mij', 'ons'],
+        ['1st person', 'mij / me', 'ons'],
         ['2nd person', 'jou / je · u (formal)', 'jullie'],
-        ['3rd person', 'hem · haar', 'hen'],
+        ['3rd person (people)', 'hem (he) · haar (she)', 'hen · ze (informal)'],
+        ['3rd person — de-words', 'hem', 'ze'],
+        ['3rd person — het-words', 'het', 'ze'],
       ],
     },
   },
