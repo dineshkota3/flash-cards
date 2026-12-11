@@ -174,6 +174,7 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       'Structure: subject + MODAL + rest + INFINITIVE at the end.',
       'kunnen = can · moeten = must · willen = want to · mogen = may · zullen = will.',
       'The three strong modals switch between WITH -t (after jij) and WITHOUT -t (after hij/zij): jij kunt but hij kan · jij wilt but hij wil · jij zult but hij zal.',
+      'Extra: in questions the -t also drops when jij follows the verb — Kan jij goed Engels spreken? · Wil jij een biertje? · Zul jij thuis blijven?',
       'moeten and mogen are regular — always -t: jij moet, hij moet · jij mag, hij mag.',
       'Formal u takes the same form as jij: u kunt, u wilt, u zult, u moet, u mag.',
     ],
