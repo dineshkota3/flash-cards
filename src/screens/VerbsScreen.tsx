@@ -62,9 +62,12 @@ function ConjugationCard({ word }: { word: Word }) {
   )
 }
 
+type BoxId = 'verbs' | 'plural' | 'compsup'
+
 export function VerbsScreen() {
   const { words } = useApp()
   const [filter, setFilter] = useState<Filter>('all')
+  const [openBox, setOpenBox] = useState<BoxId | null>('verbs')
   // Shuffle-bag: each cycle deals every verb of the pool exactly once, so no
   // verb shows more often than another; on exhaustion the deck reshuffles.
   // The bag persists in localStorage so the cycle survives reloads and
@@ -81,6 +84,21 @@ export function VerbsScreen() {
       return true
     })
   }, [words, filter])
+
+  const pluralRows = useMemo(
+    () =>
+      words
+        .filter((w) => (w.dutch_plural_forms ?? []).length > 0)
+        .sort((a, b) => a.dutch.localeCompare(b.dutch)),
+    [words],
+  )
+  const compRows = useMemo(
+    () =>
+      words
+        .filter((w) => (w.comparatief_forms ?? []).length > 0)
+        .sort((a, b) => a.dutch.localeCompare(b.dutch)),
+    [words],
+  )
 
   // Restore the saved bag for this filter; deal a fresh deck when none exists
   // or the saved one no longer matches the verb pool.
@@ -142,37 +160,119 @@ export function VerbsScreen() {
 
   return (
     <>
-      <Screen title="Verb forms">
-        <div className="mt-3 flex gap-1.5">
-          {FILTERS.map((f) => (
-            <button
-              key={f.value}
-              onClick={() => setFilter(f.value)}
-              className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium ${
-                filter === f.value ? 'bg-iosblue text-white' : 'bg-ioscard text-iosgray ring-1 ring-black/5'
-              }`}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-        <div className="mt-4 space-y-4">
-          {current ? (
-            <>
-              <ConjugationCard word={current} />
-              <p className="text-center text-[13px] text-iosgray">
-                {drawn} of {verbs.length} verbs
-              </p>
-              <PrimaryButton onClick={nextVerb} disabled={verbs.length <= 1}>
-                Next verb →
-              </PrimaryButton>
-            </>
-          ) : (
-            <p className="mt-8 text-center text-[15px] text-iosgray">
-              {verbs.length === 0 ? 'No verbs match this filter.' : 'Shuffling the deck…'}
-            </p>
+      <Screen title="All forms">
+        {/* Box 1 — Verbs (random flashcard, as before) */}
+        <section className="mt-4 rounded-3xl bg-ioscard p-4 shadow-sm ring-1 ring-black/5">
+          <button
+            onClick={() => setOpenBox(openBox === 'verbs' ? null : 'verbs')}
+            className="flex w-full items-center justify-between"
+          >
+            <span className="text-[17px] font-semibold">Verbs</span>
+            <span className="text-iosgray">{openBox === 'verbs' ? '▾' : '▸'}</span>
+          </button>
+          {openBox === 'verbs' && (
+            <div className="mt-4">
+              <div className="flex gap-1.5">
+                {FILTERS.map((f) => (
+                  <button
+                    key={f.value}
+                    onClick={() => setFilter(f.value)}
+                    className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium ${
+                      filter === f.value ? 'bg-iosblue text-white' : 'bg-iosbg text-iosgray ring-1 ring-black/5'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+              <div className="mt-4 space-y-4">
+                {current ? (
+                  <>
+                    <ConjugationCard word={current} />
+                    <p className="text-center text-[13px] text-iosgray">
+                      {drawn} of {verbs.length} verbs
+                    </p>
+                    <PrimaryButton onClick={nextVerb} disabled={verbs.length <= 1}>
+                      Next verb →
+                    </PrimaryButton>
+                  </>
+                ) : (
+                  <p className="mt-8 text-center text-[15px] text-iosgray">
+                    {verbs.length === 0 ? 'No verbs match this filter.' : 'Shuffling the deck…'}
+                  </p>
+                )}
+              </div>
+            </div>
           )}
-        </div>
+        </section>
+
+        {/* Box 2 — Plural table */}
+        <section className="mt-3 rounded-3xl bg-ioscard shadow-sm ring-1 ring-black/5">
+          <button
+            onClick={() => setOpenBox(openBox === 'plural' ? null : 'plural')}
+            className="flex w-full items-center justify-between px-4 py-4"
+          >
+            <span className="text-[17px] font-semibold">Plural</span>
+            <span className="text-[13px] text-iosgray">{pluralRows.length} words</span>
+          </button>
+          {openBox === 'plural' && (
+            <div className="max-h-96 overflow-y-auto px-4 pb-4">
+              <table className="w-full border-collapse text-[14px]">
+                <thead className="sticky top-0 bg-white">
+                  <tr>
+                    <th className="px-2 py-2 text-left font-semibold">Singular</th>
+                    <th className="px-2 py-2 text-left font-semibold">English</th>
+                    <th className="px-2 py-2 text-left font-semibold">Plural</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {pluralRows.map((w) => (
+                    <tr key={w.id} className="border-t border-black/5">
+                      <td className="px-2 py-1.5 font-medium">{w.dutch}</td>
+                      <td className="px-2 py-1.5 text-iosgray">{w.english}</td>
+                      <td className="px-2 py-1.5">{(w.dutch_plural_forms ?? []).join(' / ')}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+
+        {/* Box 3 — Comparative · Superlative table */}
+        <section className="mt-3 rounded-3xl bg-ioscard shadow-sm ring-1 ring-black/5">
+          <button
+            onClick={() => setOpenBox(openBox === 'compsup' ? null : 'compsup')}
+            className="flex w-full items-center justify-between px-4 py-4"
+          >
+            <span className="text-[17px] font-semibold">Comparative · Superlative</span>
+            <span className="text-[13px] text-iosgray">{compRows.length} adjectives</span>
+          </button>
+          {openBox === 'compsup' && (
+            <div className="max-h-96 overflow-y-auto px-4 pb-4">
+              <table className="w-full border-collapse text-[14px]">
+                <thead className="sticky top-0 bg-white">
+                  <tr>
+                    <th className="px-2 py-2 text-left font-semibold">Adjective</th>
+                    <th className="px-2 py-2 text-left font-semibold">English</th>
+                    <th className="px-2 py-2 text-left font-semibold">Comp.</th>
+                    <th className="px-2 py-2 text-left font-semibold">Sup.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {compRows.map((w) => (
+                    <tr key={w.id} className="border-t border-black/5">
+                      <td className="px-2 py-1.5 font-medium">{w.dutch}</td>
+                      <td className="px-2 py-1.5 text-iosgray">{w.english}</td>
+                      <td className="px-2 py-1.5">{(w.comparatief_forms ?? []).join(' / ')}</td>
+                      <td className="px-2 py-1.5">{(w.superlatief_forms ?? []).join(' / ')}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
       </Screen>
       <TabBar />
     </>

@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom'
 
 const tabs = [
   { to: '/', label: 'Home' },
-  { to: '/verbs', label: 'Verbs' },
+  { to: '/verbs', label: 'All' },
   { to: '/grammar', label: 'Grammar' },
   { to: '/review', label: 'Pile' },
   { to: '/stats', label: 'Stats' },
