@@ -6,6 +6,8 @@ export const DIRECTION_TITLES: Record<Direction, string> = {
   nl_past: 'Past tense',
   nl_participle: 'Past participle',
   nl_plural: 'Plurals',
+  nl_comparatief: 'Comparative',
+  nl_superlatief: 'Superlative',
 }
 
 export function isPastDirection(d: Direction): boolean {
@@ -26,6 +28,8 @@ export function promptFor(word: Word, direction: Direction): string {
     case 'nl_past':
     case 'nl_participle':
     case 'nl_plural':
+    case 'nl_comparatief':
+    case 'nl_superlatief':
       return word.dutch
     case 'en_nl':
       return word.english
@@ -43,6 +47,10 @@ export function hintFor(direction: Direction): string {
       return 'type the past participle'
     case 'nl_plural':
       return 'type the plural'
+    case 'nl_comparatief':
+      return 'type the comparative'
+    case 'nl_superlatief':
+      return 'type the superlative'
     case 'en_nl':
       return ''
   }
@@ -57,6 +65,10 @@ export function chipFor(direction: Direction): string {
       return 'participle'
     case 'nl_plural':
       return 'plural'
+    case 'nl_comparatief':
+      return 'comparative'
+    case 'nl_superlatief':
+      return 'superlative'
     case 'nl_en':
     case 'en_nl':
       return ''
@@ -84,6 +96,12 @@ export function wordsForDirection(words: Word[], direction: Direction, group?: V
       break
     case 'nl_plural':
       pool = words.filter((w) => (w.dutch_plural_forms ?? []).length > 0)
+      break
+    case 'nl_comparatief':
+      pool = words.filter((w) => (w.comparatief_forms ?? []).length > 0)
+      break
+    case 'nl_superlatief':
+      pool = words.filter((w) => (w.superlatief_forms ?? []).length > 0)
       break
     case 'nl_en':
     case 'en_nl':

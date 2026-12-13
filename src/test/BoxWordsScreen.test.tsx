@@ -23,6 +23,8 @@ function makeWord(id: number, dutch: string, english: string): Word {
     dutch_past_forms: [],
     dutch_participle_forms: [],
       dutch_plural_forms: [],
+      comparatief_forms: [],
+      superlatief_forms: [],
     dutch_present_forms: [],
     dutch_auxiliary: 'hebben',
   }

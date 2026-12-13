@@ -73,6 +73,7 @@ fs.writeFileSync(
 //    row identity (INSERT OR REPLACE would cascade-delete word_stats rows).
 const conjugations = JSON.parse(fs.readFileSync(path.join(__dirname, 'conjugations.json'), 'utf8'))
 const pluralsMap = JSON.parse(fs.readFileSync(path.join(__dirname, 'plurals.json'), 'utf8'))
+const comparativesMap = JSON.parse(fs.readFileSync(path.join(__dirname, 'comparatives.json'), 'utf8'))
 // Curated word overrides (data/word-overrides.json equivalent, D1 era): merges
 // corrected meanings/alternates on top of the frozen InsForge export.
 const overrides = JSON.parse(fs.readFileSync(path.join(__dirname, 'word-overrides.json'), 'utf8')).overrides
@@ -91,16 +92,18 @@ const wordRows = words.map((w) => {
   const pastForms = verb ? w.dutch_past_forms ?? [] : []
   const partForms = verb ? w.dutch_participle_forms ?? [] : []
   const pluralForms = !verb && pluralsMap[w.dutch.toLowerCase()] ? pluralsMap[w.dutch.toLowerCase()] : []
+  const comp = comparativesMap[w.dutch.toLowerCase()]
   return [
     w.id, q(w.english), q(w.dutch), q(w.category),
     arr(w.english_alts), arr(w.dutch_alts), arr(pastForms), arr(partForms),
-    arr(c?.present ?? []), q(c?.aux ?? 'hebben'), arr(pluralForms), q(w.created_at),
+    arr(c?.present ?? []), q(c?.aux ?? 'hebben'), arr(pluralForms),
+    arr(comp?.comp ?? []), arr(comp?.sup ?? []), q(w.created_at),
   ]
 })
 const wordsUpsert = (rows) => rows
   .map(
     (r) =>
-      `INSERT INTO words (id, english, dutch, category, english_alts, dutch_alts, dutch_past_forms, dutch_participle_forms, dutch_present_forms, dutch_auxiliary, dutch_plural_forms, created_at)\n  VALUES (${r.join(',')})\n  ON CONFLICT(id) DO UPDATE SET english=excluded.english, dutch=excluded.dutch, category=excluded.category,\n    english_alts=excluded.english_alts, dutch_alts=excluded.dutch_alts, dutch_past_forms=excluded.dutch_past_forms,\n    dutch_participle_forms=excluded.dutch_participle_forms, dutch_present_forms=excluded.dutch_present_forms,\n    dutch_auxiliary=excluded.dutch_auxiliary, dutch_plural_forms=excluded.dutch_plural_forms;`,
+      `INSERT INTO words (id, english, dutch, category, english_alts, dutch_alts, dutch_past_forms, dutch_participle_forms, dutch_present_forms, dutch_auxiliary, dutch_plural_forms, comparatief_forms, superlatief_forms, created_at)\n  VALUES (${r.join(',')})\n  ON CONFLICT(id) DO UPDATE SET english=excluded.english, dutch=excluded.dutch, category=excluded.category,\n    english_alts=excluded.english_alts, dutch_alts=excluded.dutch_alts, dutch_past_forms=excluded.dutch_past_forms,\n    dutch_participle_forms=excluded.dutch_participle_forms, dutch_present_forms=excluded.dutch_present_forms,\n    dutch_auxiliary=excluded.dutch_auxiliary, dutch_plural_forms=excluded.dutch_plural_forms,\n    comparatief_forms=excluded.comparatief_forms, superlatief_forms=excluded.superlatief_forms;`,
   )
   .join('\n')
 fs.writeFileSync(path.join(SEED, '010-words.sql'), wordsUpsert(wordRows) + '\n')

@@ -15,6 +15,10 @@ function targetForms(word: Word, direction: Direction): { forms: string[]; canon
       return { forms: word.dutch_participle_forms, canonical: word.dutch_participle_forms[0] ?? '' }
     case 'nl_plural':
       return { forms: word.dutch_plural_forms, canonical: word.dutch_plural_forms[0] ?? '' }
+    case 'nl_comparatief':
+      return { forms: word.comparatief_forms, canonical: word.comparatief_forms[0] ?? '' }
+    case 'nl_superlatief':
+      return { forms: word.superlatief_forms, canonical: word.superlatief_forms[0] ?? '' }
     case 'en_nl':
       return { forms: [word.dutch, ...word.dutch_alts], canonical: word.dutch }
   }

@@ -1,4 +1,4 @@
-export type Direction = 'nl_en' | 'en_nl' | 'nl_past' | 'nl_participle' | 'nl_plural'
+export type Direction = 'nl_en' | 'en_nl' | 'nl_past' | 'nl_participle' | 'nl_plural' | 'nl_comparatief' | 'nl_superlatief'
 
 export type Category =
   | 'easy'
@@ -24,6 +24,10 @@ export interface Word {
   dutch_present_forms: string[]
   /** Plural of the noun (empty for non-nouns). */
   dutch_plural_forms: string[]
+  /** Comparative forms (empty for non-adjectives). */
+  comparatief_forms: string[]
+  /** Superlative forms (empty for non-adjectives). */
+  superlatief_forms: string[]
   /** Perfectum auxiliary: 'hebben' | 'zijn' (non-verbs default 'hebben'). */
   dutch_auxiliary: string
 }

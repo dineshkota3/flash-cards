@@ -450,6 +450,12 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       'Comparative: adjective + r + dan (groot → groter dan · snel → sneller dan).',
       'Superlative: adjective + st, usually with de/het: de grootste.',
       'Spelling: koud → kouder (extra r after d), dik → dikker.',
+      'Adjectives ending in -r insert -d: duur → duurder → duurst.',
+      'het + superlative = "the biggest": het grootst · De roze trui past het best.',
+      'Comparative or superlative before a noun takes -e: een leukere kleur · de leukste.',
+      'Comparing equal things: even / net zo + adjective + als — Mijn kamer is even groot als jouw kamer.',
+      'graag → liever → liefst: Ik eet het liefst spaghetti.',
+      'dan = than · even/net zo … als = as … as.',
     ],
     examples: [
       'Mijn zus is langer dan mijn broer.',

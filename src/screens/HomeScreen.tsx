@@ -47,6 +47,16 @@ const MODES: { direction: Direction; group?: VerbGroup; title: string; subtitle:
     title: 'Plurals',
     subtitle: 'See a Dutch word, type its plural',
   },
+  {
+    direction: 'nl_comparatief',
+    title: 'Comparative',
+    subtitle: 'See an adjective, type its comparative: groot → groter',
+  },
+  {
+    direction: 'nl_superlatief',
+    title: 'Superlative',
+    subtitle: 'See an adjective, type its superlative: groot → grootst',
+  },
 ]
 
 function ModeCard({

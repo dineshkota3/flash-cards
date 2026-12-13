@@ -102,12 +102,13 @@ async function route(request: Request, env: Env, segments: string[]): Promise<Re
 
   if (a === 'words' && method === 'GET') {
     const { results } = await env.DB.prepare(
-      'SELECT id, english, dutch, category, english_alts, dutch_alts, dutch_past_forms, dutch_participle_forms, dutch_present_forms, dutch_auxiliary, dutch_plural_forms FROM words ORDER BY id',
+      'SELECT id, english, dutch, category, english_alts, dutch_alts, dutch_past_forms, dutch_participle_forms, dutch_present_forms, dutch_auxiliary, dutch_plural_forms, comparatief_forms, superlatief_forms FROM words ORDER BY id',
     ).all<{
       id: number; english: string; dutch: string; category: string;
       english_alts: string; dutch_alts: string; dutch_past_forms: string; dutch_participle_forms: string;
       dutch_present_forms: string; dutch_auxiliary: string;
       dutch_plural_forms: string;
+      comparatief_forms: string; superlatief_forms: string;
     }>()
     const words = (results ?? []).map((w) => ({
       ...w,
@@ -116,6 +117,8 @@ async function route(request: Request, env: Env, segments: string[]): Promise<Re
       dutch_past_forms: JSON.parse(w.dutch_past_forms) as string[],
       dutch_participle_forms: JSON.parse(w.dutch_participle_forms) as string[],
       dutch_plural_forms: JSON.parse(w.dutch_plural_forms) as string[],
+      comparatief_forms: JSON.parse(w.comparatief_forms) as string[],
+      superlatief_forms: JSON.parse(w.superlatief_forms) as string[],
       dutch_present_forms: JSON.parse(w.dutch_present_forms) as string[],
     }))
     return json({ data: words })

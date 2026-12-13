@@ -24,6 +24,8 @@ const word: Word = {
   dutch_past_forms: [],
   dutch_participle_forms: [],
       dutch_plural_forms: [],
+      comparatief_forms: [],
+      superlatief_forms: [],
   dutch_present_forms: [],
   dutch_auxiliary: 'hebben',
 }
@@ -90,6 +92,8 @@ describe('QuizScreen past-tense modes', () => {
     dutch_past_forms: ['werkte', 'werkten'],
     dutch_participle_forms: ['gewerkt'],
       dutch_plural_forms: [],
+      comparatief_forms: [],
+      superlatief_forms: [],
     dutch_present_forms: [],
     dutch_auxiliary: 'hebben',
   }
@@ -150,6 +154,8 @@ describe('QuizScreen verb groups and english meaning', () => {
     dutch_past_forms: ['werkte', 'werkten'],
     dutch_participle_forms: ['gewerkt'],
       dutch_plural_forms: [],
+      comparatief_forms: [],
+      superlatief_forms: [],
     dutch_present_forms: [],
     dutch_auxiliary: 'hebben',
   }
@@ -163,6 +169,8 @@ describe('QuizScreen verb groups and english meaning', () => {
     dutch_past_forms: ['nam mee', 'namen mee'],
     dutch_participle_forms: ['meegenomen'],
       dutch_plural_forms: [],
+      comparatief_forms: [],
+      superlatief_forms: [],
     dutch_present_forms: [],
     dutch_auxiliary: 'hebben',
   }

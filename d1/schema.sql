@@ -29,6 +29,8 @@ CREATE TABLE words (
   dutch_present_forms TEXT NOT NULL DEFAULT '[]',
   dutch_auxiliary TEXT NOT NULL DEFAULT 'hebben',
   dutch_plural_forms TEXT NOT NULL DEFAULT '[]',
+  comparatief_forms TEXT NOT NULL DEFAULT '[]',
+  superlatief_forms TEXT NOT NULL DEFAULT '[]',
   created_at TEXT NOT NULL
 );
 CREATE UNIQUE INDEX words_unique_pair ON words (lower(english), lower(dutch));
@@ -36,7 +38,7 @@ CREATE UNIQUE INDEX words_unique_pair ON words (lower(english), lower(dutch));
 CREATE TABLE word_stats (
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   word_id INTEGER NOT NULL REFERENCES words(id) ON DELETE CASCADE,
-  direction TEXT NOT NULL CHECK (direction IN ('nl_en', 'en_nl', 'nl_past', 'nl_participle')),
+  direction TEXT NOT NULL CHECK (direction IN ('nl_en', 'en_nl', 'nl_past', 'nl_participle', 'nl_plural', 'nl_comparatief', 'nl_superlatief')),
   box INTEGER NOT NULL DEFAULT 0 CHECK (box BETWEEN 0 AND 6),
   correct_count INTEGER NOT NULL DEFAULT 0,
   wrong_count INTEGER NOT NULL DEFAULT 0,
@@ -53,7 +55,7 @@ CREATE TABLE attempts (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   word_id INTEGER NOT NULL REFERENCES words(id) ON DELETE CASCADE,
-  direction TEXT NOT NULL CHECK (direction IN ('nl_en', 'en_nl', 'nl_past', 'nl_participle')),
+  direction TEXT NOT NULL CHECK (direction IN ('nl_en', 'en_nl', 'nl_past', 'nl_participle', 'nl_plural', 'nl_comparatief', 'nl_superlatief')),
   is_correct INTEGER NOT NULL CHECK (is_correct IN (0, 1)),
   typed_answer TEXT,
   created_at TEXT NOT NULL
