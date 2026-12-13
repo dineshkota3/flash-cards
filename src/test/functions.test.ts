@@ -95,7 +95,7 @@ describe('rowToStat', () => {
 
 describe('isDirection', () => {
   it('accepts the four directions and nothing else', () => {
-    for (const d of ['nl_en', 'en_nl', 'nl_past', 'nl_participle']) expect(isDirection(d)).toBe(true)
+    for (const d of ['nl_en', 'en_nl', 'nl_past', 'nl_participle', 'nl_plural']) expect(isDirection(d)).toBe(true)
     for (const d of ['nl_EN', '', 'past', null, 42]) expect(isDirection(d)).toBe(false)
   })
 })

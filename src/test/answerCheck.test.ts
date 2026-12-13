@@ -11,6 +11,7 @@ const word: Word = {
   dutch_alts: ['de boom'],
   dutch_past_forms: [],
   dutch_participle_forms: [],
+      dutch_plural_forms: [],
   dutch_present_forms: [],
   dutch_auxiliary: 'hebben',
 }
@@ -24,6 +25,7 @@ const accentWord: Word = {
   dutch_alts: [],
   dutch_past_forms: [],
   dutch_participle_forms: [],
+      dutch_plural_forms: [],
   dutch_present_forms: [],
   dutch_auxiliary: 'hebben',
 }
@@ -127,6 +129,7 @@ describe('past-tense directions', () => {
     dutch_alts: [],
     dutch_past_forms: ['werkte', 'werkten'],
     dutch_participle_forms: ['gewerkt'],
+      dutch_plural_forms: [],
     dutch_present_forms: [],
     dutch_auxiliary: 'hebben',
   }

@@ -16,13 +16,15 @@ const normalVerb: Word = {
   id: 1, english: 'to work', dutch: 'werken', category: 'easy',
   english_alts: [], dutch_alts: [],
   dutch_past_forms: ['werkte', 'werkten'], dutch_participle_forms: ['gewerkt'],
-  dutch_present_forms: ['werk', 'werkt', 'werkt', 'werken'], dutch_auxiliary: 'hebben',
+  dutch_present_forms: ['werk', 'werkt', 'werkt', 'werken'],
+  dutch_plural_forms: [], dutch_auxiliary: 'hebben',
 }
 const separableVerb: Word = {
   id: 2, english: 'to take along', dutch: 'meenemen', category: 'separable_verb',
   english_alts: [], dutch_alts: [],
   dutch_past_forms: ['nam mee', 'namen mee'], dutch_participle_forms: ['meegenomen'],
-  dutch_present_forms: ['neem mee', 'neemt mee', 'neemt mee', 'nemen mee'], dutch_auxiliary: 'hebben',
+  dutch_present_forms: ['neem mee', 'neemt mee', 'neemt mee', 'nemen mee'],
+  dutch_plural_forms: [], dutch_auxiliary: 'hebben',
 }
 
 function renderVerbs() {

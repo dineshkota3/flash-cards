@@ -1,0 +1,1574 @@
+{
+ "man": [
+  "mannen"
+ ],
+ "jaar": [
+  "jaren"
+ ],
+ "hand": [
+  "handen"
+ ],
+ "dag": [
+  "dagen"
+ ],
+ "plaats": [
+  "plaatsen"
+ ],
+ "leven": [
+  "levens"
+ ],
+ "huis": [
+  "huizen"
+ ],
+ "moeder": [
+  "moeders"
+ ],
+ "woord": [
+  "woorden"
+ ],
+ "vader": [
+  "vaders"
+ ],
+ "werk": [
+  "werken"
+ ],
+ "wereld": [
+  "werelden"
+ ],
+ "uur": [
+  "uren"
+ ],
+ "naam": [
+  "namen"
+ ],
+ "soort": [
+  "soorten"
+ ],
+ "boek": [
+  "boeken"
+ ],
+ "deur": [
+  "deuren"
+ ],
+ "ding": [
+  "dingen"
+ ],
+ "feit": [
+  "feiten"
+ ],
+ "probleem": [
+  "problemen"
+ ],
+ "groep": [
+  "groepen"
+ ],
+ "bed": [
+  "bedden"
+ ],
+ "moment": [
+  "momenten"
+ ],
+ "staat": [
+  "staten"
+ ],
+ "vriend": [
+  "vrienden"
+ ],
+ "week": [
+  "weken"
+ ],
+ "nacht": [
+  "nachten"
+ ],
+ "gevoel": [
+  "gevoelens"
+ ],
+ "tafel": [
+  "tafels"
+ ],
+ "school": [
+  "scholen"
+ ],
+ "wijn": [
+  "wijnen"
+ ],
+ "maand": [
+  "maanden"
+ ],
+ "mond": [
+  "monden"
+ ],
+ "reden": [
+  "redenen"
+ ],
+ "voet": [
+  "voeten"
+ ],
+ "idee": [
+  "ideeën"
+ ],
+ "rol": [
+  "rollen"
+ ],
+ "antwoord": [
+  "antwoorden"
+ ],
+ "plan": [
+  "plannen"
+ ],
+ "straat": [
+  "straten"
+ ],
+ "persoon": [
+  "personen"
+ ],
+ "schouder": [
+  "schouders"
+ ],
+ "invloed": [
+  "invloeden"
+ ],
+ "hart": [
+  "harten"
+ ],
+ "zoon": [
+  "zonen"
+ ],
+ "minuut": [
+  "minuten"
+ ],
+ "liefde": [
+  "liefdes"
+ ],
+ "relatie": [
+  "relaties"
+ ],
+ "systeem": [
+  "systemen"
+ ],
+ "proces": [
+  "processen"
+ ],
+ "contact": [
+  "contacten"
+ ],
+ "functie": [
+  "functies"
+ ],
+ "vinger": [
+  "vingers"
+ ],
+ "kleur": [
+  "kleuren"
+ ],
+ "pijn": [
+  "pijnen"
+ ],
+ "glas": [
+  "glazen"
+ ],
+ "artikel": [
+  "artikelen"
+ ],
+ "eind": [
+  "einden",
+  "eindes"
+ ],
+ "dokter": [
+  "dokters"
+ ],
+ "zee": [
+  "zeeën"
+ ],
+ "familie": [
+  "families"
+ ],
+ "periode": [
+  "perioden"
+ ],
+ "resultaat": [
+  "resultaten"
+ ],
+ "organisatie": [
+  "organisaties"
+ ],
+ "patiënt": [
+  "patiënten"
+ ],
+ "broer": [
+  "broers"
+ ],
+ "totaal": [
+  "totalen"
+ ],
+ "stap": [
+  "stappen"
+ ],
+ "karakter": [
+  "karakters"
+ ],
+ "theorie": [
+  "theorieën"
+ ],
+ "dochter": [
+  "dochters"
+ ],
+ "droom": [
+  "dromen"
+ ],
+ "meter": [
+  "meters"
+ ],
+ "steen": [
+  "stenen"
+ ],
+ "rest": [
+  "resten"
+ ],
+ "maaltijd": [
+  "maaltijden"
+ ],
+ "bank": [
+  "banken"
+ ],
+ "papier": [
+  "papieren"
+ ],
+ "hoop": [
+  "hopen"
+ ],
+ "minister": [
+  "ministers"
+ ],
+ "wind": [
+  "winden"
+ ],
+ "koffie": [
+  "koffies"
+ ],
+ "oor": [
+  "oren"
+ ],
+ "methode": [
+  "methoden"
+ ],
+ "lip": [
+  "lippen"
+ ],
+ "positie": [
+  "posities"
+ ],
+ "foto": [
+  "foto's"
+ ],
+ "film": [
+  "films"
+ ],
+ "activiteit": [
+  "activiteiten"
+ ],
+ "geluk": [
+  "gelukken"
+ ],
+ "basis": [
+  "basissen"
+ ],
+ "zuster": [
+  "zusters"
+ ],
+ "tante": [
+  "tantes"
+ ],
+ "vuur": [
+  "vuren"
+ ],
+ "prijs": [
+  "prijzen"
+ ],
+ "reactie": [
+  "reacties"
+ ],
+ "praktijk": [
+  "praktijken"
+ ],
+ "neus": [
+  "neuzen"
+ ],
+ "terrein": [
+  "terreinen"
+ ],
+ "koning": [
+  "koningen"
+ ],
+ "cultuur": [
+  "culturen"
+ ],
+ "factor": [
+  "factoren"
+ ],
+ "succes": [
+  "successen"
+ ],
+ "natuur": [
+  "naturen"
+ ],
+ "hotel": [
+  "hotels"
+ ],
+ "studie": [
+  "studies"
+ ],
+ "aspect": [
+  "aspecten"
+ ],
+ "figuur": [
+  "figuren"
+ ],
+ "term": [
+  "termen"
+ ],
+ "effect": [
+  "effecten"
+ ],
+ "plant": [
+  "planten"
+ ],
+ "product": [
+  "producten"
+ ],
+ "tekst": [
+  "teksten"
+ ],
+ "knie": [
+  "knieën"
+ ],
+ "telefoon": [
+  "telefoons"
+ ],
+ "structuur": [
+  "structuren"
+ ],
+ "helft": [
+  "helften"
+ ],
+ "trein": [
+  "treinen"
+ ],
+ "zomer": [
+  "zomers"
+ ],
+ "conclusie": [
+  "conclusies"
+ ],
+ "baby": [
+  "baby's"
+ ],
+ "eiland": [
+  "eilanden"
+ ],
+ "meester": [
+  "meesters"
+ ],
+ "kwaliteit": [
+  "kwaliteiten"
+ ],
+ "individu": [
+  "individuen"
+ ],
+ "discussie": [
+  "discussies"
+ ],
+ "sigaret": [
+  "sigaretten"
+ ],
+ "vis": [
+  "vissen"
+ ],
+ "nummer": [
+  "nummers"
+ ],
+ "schaduw": [
+  "schaduwen"
+ ],
+ "leiderschap": [
+  "leiderschappen"
+ ],
+ "kat": [
+  "katten"
+ ],
+ "universiteit": [
+  "universiteiten"
+ ],
+ "fase": [
+  "fases"
+ ],
+ "programma": [
+  "programma's"
+ ],
+ "leider": [
+  "leiders"
+ ],
+ "wapen": [
+  "wapens"
+ ],
+ "literatuur": [
+  "literaturen"
+ ],
+ "brood": [
+  "broden"
+ ],
+ "officier": [
+  "officieren"
+ ],
+ "rivier": [
+  "rivieren"
+ ],
+ "markt": [
+  "markten"
+ ],
+ "baas": [
+  "bazen"
+ ],
+ "schoen": [
+  "schoenen"
+ ],
+ "boot": [
+  "boten"
+ ],
+ "vloer": [
+  "vloeren"
+ ],
+ "winter": [
+  "winters"
+ ],
+ "maan": [
+  "manen"
+ ],
+ "kilometer": [
+  "kilometers",
+  "kilometres"
+ ],
+ "wens": [
+  "wensen"
+ ],
+ "miljoen": [
+  "miljoenen"
+ ],
+ "seconde": [
+  "seconden"
+ ],
+ "bier": [
+  "bieren"
+ ],
+ "collega": [
+  "collega's"
+ ],
+ "actie": [
+  "acties"
+ ],
+ "techniek": [
+  "technieken"
+ ],
+ "pad": [
+  "paden"
+ ],
+ "ster": [
+  "sterren"
+ ],
+ "machine": [
+  "machines"
+ ],
+ "nek": [
+  "nekken"
+ ],
+ "auteur": [
+  "auteurs"
+ ],
+ "procent": [
+  "procenten"
+ ],
+ "museum": [
+  "musea"
+ ],
+ "bus": [
+  "bussen"
+ ],
+ "directeur": [
+  "directeuren"
+ ],
+ "materiaal": [
+  "materialen"
+ ],
+ "veld": [
+  "velden"
+ ],
+ "gast": [
+  "gasten"
+ ],
+ "centrum": [
+  "centra"
+ ],
+ "productie": [
+  "producties"
+ ],
+ "klant": [
+  "klanten"
+ ],
+ "tong": [
+  "tongen"
+ ],
+ "argument": [
+  "argumenten"
+ ],
+ "kaas": [
+  "kazen"
+ ],
+ "titel": [
+  "titels"
+ ],
+ "visie": [
+  "visies"
+ ],
+ "persoonlijkheid": [
+  "persoonlijkheden"
+ ],
+ "kust": [
+  "kusten"
+ ],
+ "radio": [
+  "radio's"
+ ],
+ "olie": [
+  "oliën"
+ ],
+ "thee": [
+  "theeën"
+ ],
+ "risico": [
+  "risico's"
+ ],
+ "president": [
+  "presidenten"
+ ],
+ "adres": [
+  "adressen"
+ ],
+ "experiment": [
+  "experimenten"
+ ],
+ "advies": [
+  "adviezen"
+ ],
+ "stijl": [
+  "stijlen"
+ ],
+ "top": [
+  "toppen"
+ ],
+ "traditie": [
+  "tradities"
+ ],
+ "computer": [
+  "computers"
+ ],
+ "generatie": [
+  "generaties"
+ ],
+ "bodem": [
+  "bodems"
+ ],
+ "student": [
+  "studenten"
+ ],
+ "categorie": [
+  "categorieën"
+ ],
+ "instrument": [
+  "instrumenten"
+ ],
+ "klas": [
+  "klassen"
+ ],
+ "combinatie": [
+  "combinaties"
+ ],
+ "landschap": [
+  "landschappen"
+ ],
+ "televisie": [
+  "televisies"
+ ],
+ "patroon": [
+  "patronen"
+ ],
+ "agent": [
+  "agenten"
+ ],
+ "emotie": [
+  "emoties"
+ ],
+ "orgaan": [
+  "organen"
+ ],
+ "provincie": [
+  "provincies"
+ ],
+ "detail": [
+  "details"
+ ],
+ "restaurant": [
+  "restaurants"
+ ],
+ "station": [
+  "stations"
+ ],
+ "sector": [
+  "sectoren"
+ ],
+ "symbool": [
+  "symbolen"
+ ],
+ "luitenant": [
+  "luitenanten"
+ ],
+ "motief": [
+  "motieven"
+ ],
+ "fabriek": [
+  "fabrieken"
+ ],
+ "lijst": [
+  "lijsten"
+ ],
+ "café": [
+  "cafés"
+ ],
+ "object": [
+  "objecten"
+ ],
+ "kamp": [
+  "kampen"
+ ],
+ "initiatief": [
+  "initiatieven"
+ ],
+ "consequentie": [
+  "consequenties"
+ ],
+ "jongeman": [
+  "jongemannen"
+ ],
+ "hoed": [
+  "hoeden"
+ ],
+ "zondag": [
+  "zondagen"
+ ],
+ "psycholoog": [
+  "psychologen"
+ ],
+ "pers": [
+  "persen"
+ ],
+ "terras": [
+  "terrassen"
+ ],
+ "crisis": [
+  "crisissen"
+ ],
+ "pot": [
+  "potten"
+ ],
+ "operatie": [
+  "operaties"
+ ],
+ "partner": [
+  "partners"
+ ],
+ "plaat": [
+  "platen"
+ ],
+ "kruis": [
+  "kruisen"
+ ],
+ "project": [
+  "projecten"
+ ],
+ "hut": [
+  "hutten"
+ ],
+ "boom": [
+  "bomen"
+ ],
+ "stoel": [
+  "stoelen"
+ ],
+ "mens": [
+  "mensen"
+ ],
+ "tijd": [
+  "tijden"
+ ],
+ "kind": [
+  "kinderen"
+ ],
+ "vrouw": [
+  "vrouwen"
+ ],
+ "oog": [
+  "ogen"
+ ],
+ "vraag": [
+  "vragen"
+ ],
+ "keer": [
+  "keren"
+ ],
+ "zaak": [
+  "zaken"
+ ],
+ "deel": [
+  "delen"
+ ],
+ "zin": [
+  "zinnen"
+ ],
+ "stad": [
+  "steden"
+ ],
+ "stem": [
+  "stemmen"
+ ],
+ "kant": [
+  "kanten"
+ ],
+ "stuk": [
+  "stukken"
+ ],
+ "lid": [
+  "leden"
+ ],
+ "eeuw": [
+  "eeuwen"
+ ],
+ "kracht": [
+  "krachten"
+ ],
+ "kerk": [
+  "kerken"
+ ],
+ "blik": [
+  "blikken"
+ ],
+ "kans": [
+  "kansen"
+ ],
+ "brief": [
+  "brieven"
+ ],
+ "beeld": [
+  "beelden"
+ ],
+ "macht": [
+  "machten"
+ ],
+ "gang": [
+  "gangen"
+ ],
+ "been": [
+  "benen"
+ ],
+ "wet": [
+  "wetten"
+ ],
+ "dier": [
+  "dieren"
+ ],
+ "lucht": [
+  "luchten"
+ ],
+ "rug": [
+  "ruggen"
+ ],
+ "angst": [
+  "angsten"
+ ],
+ "raam": [
+  "ramen"
+ ],
+ "hond": [
+  "honden"
+ ],
+ "doel": [
+  "doelen"
+ ],
+ "dienst": [
+  "diensten"
+ ],
+ "paard": [
+  "paarden"
+ ],
+ "taal": [
+  "talen"
+ ],
+ "volk": [
+  "volkeren"
+ ],
+ "aarde": [
+  "aarden"
+ ],
+ "muur": [
+  "muren"
+ ],
+ "raad": [
+  "raden"
+ ],
+ "dorp": [
+  "dorpen"
+ ],
+ "zorg": [
+  "zorgen"
+ ],
+ "trap": [
+  "trappen"
+ ],
+ "blad": [
+  "bladen"
+ ],
+ "spel": [
+  "spelen"
+ ],
+ "zak": [
+  "zakken"
+ ],
+ "borst": [
+  "borsten"
+ ],
+ "fles": [
+  "flessen"
+ ],
+ "grens": [
+  "grenzen"
+ ],
+ "hoek": [
+  "hoeken"
+ ],
+ "oom": [
+  "ommen"
+ ],
+ "buurt": [
+  "buurten"
+ ],
+ "eten": [
+  "etensels"
+ ],
+ "gat": [
+  "gaten"
+ ],
+ "boer": [
+  "boeren"
+ ],
+ "reis": [
+  "reizen"
+ ],
+ "schuld": [
+  "schulden"
+ ],
+ "bloem": [
+  "bloemen"
+ ],
+ "huisarts": [
+  "huisartsen"
+ ],
+ "plek": [
+  "plekken"
+ ],
+ "tand": [
+  "tanden"
+ ],
+ "rand": [
+  "randen"
+ ],
+ "bos": [
+  "bossen"
+ ],
+ "rust": [
+  "rusten"
+ ],
+ "kring": [
+  "kringen"
+ ],
+ "haast": [
+  "haasten"
+ ],
+ "eis": [
+  "eisen"
+ ],
+ "streek": [
+  "streken"
+ ],
+ "smaak": [
+  "smaken"
+ ],
+ "traan": [
+  "tranen"
+ ],
+ "rij": [
+  "rijen"
+ ],
+ "spoor": [
+  "sporen"
+ ],
+ "last": [
+  "lasten"
+ ],
+ "slot": [
+  "sloten"
+ ],
+ "geur": [
+  "geuren"
+ ],
+ "buik": [
+  "buiken"
+ ],
+ "beurt": [
+  "beurten"
+ ],
+ "rook": [
+  "roken"
+ ],
+ "slag": [
+  "slagen"
+ ],
+ "sfeer": [
+  "sferen"
+ ],
+ "bron": [
+  "bronnen"
+ ],
+ "bord": [
+  "borden"
+ ],
+ "keel": [
+  "kelen"
+ ],
+ "pak": [
+  "pakken"
+ ],
+ "broek": [
+  "broeken"
+ ],
+ "golf": [
+  "golfen"
+ ],
+ "lichaam": [
+  "lichamen"
+ ],
+ "feest": [
+  "feesten"
+ ],
+ "reeks": [
+  "reeksen"
+ ],
+ "tapijt": [
+  "tapijten"
+ ],
+ "vlucht": [
+  "vluchten"
+ ],
+ "dak": [
+  "daken"
+ ],
+ "hals": [
+  "halzen"
+ ],
+ "geloof": [
+  "geloofen"
+ ],
+ "tak": [
+  "takken"
+ ],
+ "zaal": [
+  "zalen"
+ ],
+ "greep": [
+  "grepen"
+ ],
+ "brug": [
+  "bruggen"
+ ],
+ "vak": [
+  "vakken"
+ ],
+ "strand": [
+  "stranden"
+ ],
+ "fout": [
+  "fouten"
+ ],
+ "jas": [
+  "jassen"
+ ],
+ "trots": [
+  "trotsen"
+ ],
+ "fiets": [
+  "fietsen"
+ ],
+ "wolk": [
+  "wolken"
+ ],
+ "kast": [
+  "kasten"
+ ],
+ "klap": [
+  "klappen"
+ ],
+ "stroom": [
+  "stromen"
+ ],
+ "winst": [
+  "winsten"
+ ],
+ "boog": [
+  "bogen"
+ ],
+ "brand": [
+  "branden"
+ ],
+ "kist": [
+  "kisten"
+ ],
+ "wand": [
+  "wanden"
+ ],
+ "klacht": [
+  "klachten"
+ ],
+ "kern": [
+  "kernen"
+ ],
+ "jurk": [
+  "jurken"
+ ],
+ "tocht": [
+  "tochten"
+ ],
+ "mes": [
+  "messen"
+ ],
+ "maat": [
+  "maten"
+ ],
+ "poot": [
+  "poten"
+ ],
+ "vent": [
+  "venten"
+ ],
+ "maag": [
+  "magen"
+ ],
+ "lijk": [
+  "lijken"
+ ],
+ "eer": [
+  "eren"
+ ],
+ "doos": [
+  "dozen"
+ ],
+ "vrucht": [
+  "vruchten"
+ ],
+ "geval": [
+  "gevallen"
+ ],
+ "gezicht": [
+  "gezichten"
+ ],
+ "aantal": [
+  "aantallen"
+ ],
+ "manier": [
+  "manieren"
+ ],
+ "kamer": [
+  "kamers"
+ ],
+ "gedachte": [
+  "gedachten"
+ ],
+ "gebied": [
+  "gebieden"
+ ],
+ "verhaal": [
+  "verhalen"
+ ],
+ "gevolg": [
+  "gevolgen"
+ ],
+ "voorbeeld": [
+  "voorbeelden"
+ ],
+ "mogelijkheid": [
+  "mogelijkheden"
+ ],
+ "gebruik": [
+  "gebruiken"
+ ],
+ "onderzoek": [
+  "onderzoeken"
+ ],
+ "beweging": [
+  "bewegingen"
+ ],
+ "richting": [
+  "richtingen"
+ ],
+ "oorlog": [
+  "oorlogen"
+ ],
+ "verband": [
+  "verbanden"
+ ],
+ "maatschappij": [
+  "maatschappijen"
+ ],
+ "verschil": [
+  "verschillen"
+ ],
+ "betekenis": [
+  "betekenissen"
+ ],
+ "ervaring": [
+  "ervaringen"
+ ],
+ "begrip": [
+  "begrippen"
+ ],
+ "behoefte": [
+  "behoeften"
+ ],
+ "waarde": [
+  "waarden"
+ ],
+ "gesprek": [
+  "gesprekken"
+ ],
+ "indruk": [
+  "indrukken"
+ ],
+ "werkelijkheid": [
+  "werkelijkheden"
+ ],
+ "ruimte": [
+  "ruimtes"
+ ],
+ "moeite": [
+  "moeites"
+ ],
+ "verandering": [
+  "veranderingen"
+ ],
+ "geluid": [
+  "geluiden"
+ ],
+ "gedrag": [
+  "gedragingen"
+ ],
+ "regel": [
+  "regels"
+ ],
+ "geschiedenis": [
+  "geschiedenissen"
+ ],
+ "kop": [
+  "koppen"
+ ],
+ "omstandigheid": [
+  "omstandigheden"
+ ],
+ "toekomst": [
+  "toekomsten"
+ ],
+ "omgeving": [
+  "omgevingen"
+ ],
+ "opvatting": [
+  "opvattingen"
+ ],
+ "overheid": [
+  "overheden"
+ ],
+ "afstand": [
+  "afstanden"
+ ],
+ "wetenschap": [
+  "wetenschappen"
+ ],
+ "vrijheid": [
+  "vrijheden"
+ ],
+ "ziekte": [
+  "ziekten"
+ ],
+ "hoogte": [
+  "hoogten"
+ ],
+ "beleid": [
+  "beleids"
+ ],
+ "schrijver": [
+  "schrijvers"
+ ],
+ "bedrijf": [
+  "bedrijven"
+ ],
+ "samenleving": [
+  "samenlevingen"
+ ],
+ "verhouding": [
+  "verhoudingen"
+ ],
+ "houding": [
+  "houdingen"
+ ],
+ "gevaar": [
+  "gevaren"
+ ],
+ "regering": [
+  "regeringen"
+ ],
+ "rekening": [
+  "rekeningen"
+ ],
+ "soldaat": [
+  "soldaten"
+ ],
+ "waarheid": [
+  "waarheden"
+ ],
+ "beroep": [
+  "beroepen"
+ ],
+ "poging": [
+  "pogingen"
+ ],
+ "oorzaak": [
+  "oorzaken"
+ ],
+ "mening": [
+  "meningen"
+ ],
+ "gezin": [
+  "gezinnen"
+ ],
+ "beslissing": [
+  "beslissingen"
+ ],
+ "gelegenheid": [
+  "gelegenheden"
+ ],
+ "leeftijd": [
+  "leeftijden"
+ ],
+ "stilte": [
+  "stiltes"
+ ],
+ "therapie": [
+  "therapieën"
+ ],
+ "bruiloft": [
+  "bruiloften"
+ ],
+ "verklaring": [
+  "verklaringen"
+ ],
+ "bezoek": [
+  "bezoeken"
+ ],
+ "oplossing": [
+  "oplossingen"
+ ],
+ "verlangen": [
+  "verlangens"
+ ],
+ "moeilijkheid": [
+  "moeilijkheden"
+ ],
+ "keuken": [
+  "keukens"
+ ],
+ "herinnering": [
+  "herinneringen"
+ ],
+ "ziekenhuis": [
+  "ziekenhuizen"
+ ],
+ "onderwerp": [
+  "onderwerpen"
+ ],
+ "bureau": [
+  "bureaus"
+ ],
+ "opdracht": [
+  "opdrachten"
+ ],
+ "gebouw": [
+  "gebouwen"
+ ],
+ "uitdrukking": [
+  "uitdrukkingen"
+ ],
+ "bestuur": [
+  "besturen"
+ ],
+ "keuze": [
+  "keuzes"
+ ],
+ "uitspraak": [
+  "uitspraken"
+ ],
+ "voorstel": [
+  "voorstellen"
+ ],
+ "besluit": [
+  "besluiten"
+ ],
+ "tegendeel": [
+  "tegenstanders"
+ ],
+ "oordeel": [
+  "oordelen"
+ ],
+ "twijfel": [
+  "twijfels"
+ ],
+ "glimlach": [
+  "glimlachen"
+ ],
+ "spanning": [
+  "spanningen"
+ ],
+ "rechter": [
+  "rechters"
+ ],
+ "leraar": [
+  "leraren",
+  "leraars"
+ ],
+ "vriendin": [
+  "vriendinnen"
+ ],
+ "veiligheid": [
+  "veiligheiden"
+ ],
+ "voordeel": [
+  "voordelen"
+ ],
+ "opmerking": [
+  "opmerkingen"
+ ],
+ "kantoor": [
+  "kantoren"
+ ],
+ "gedeelte": [
+  "gedeelten"
+ ],
+ "afdeling": [
+  "afdelingen"
+ ],
+ "maatregel": [
+  "maatregelen"
+ ],
+ "boodschap": [
+  "boodschappen"
+ ],
+ "vertrek": [
+  "vertrekken"
+ ],
+ "bewijs": [
+  "bewijzen"
+ ],
+ "voorkeur": [
+  "voorkeuren"
+ ],
+ "achtergrond": [
+  "achtergronden"
+ ],
+ "eigenschap": [
+  "eigenschappen"
+ ],
+ "handeling": [
+  "handelingen"
+ ],
+ "arbeider": [
+  "arbeiders"
+ ],
+ "geheim": [
+  "geheimen"
+ ],
+ "gedicht": [
+  "gedichten"
+ ],
+ "vijand": [
+  "vijanden"
+ ],
+ "verwachting": [
+  "verwachtingen"
+ ],
+ "opleiding": [
+  "opleidingen"
+ ],
+ "ambtenaar": [
+  "ambtenaren"
+ ],
+ "gewoonte": [
+  "gewoonten"
+ ],
+ "verzoek": [
+  "verzoeken"
+ ],
+ "leerling": [
+  "leerlingen"
+ ],
+ "uitzondering": [
+  "uitzonderingen"
+ ],
+ "voorwerp": [
+  "voorwerpen"
+ ],
+ "regeling": [
+  "regelingen"
+ ],
+ "doelstelling": [
+  "doelstellingen"
+ ],
+ "afspraak": [
+  "afspraken"
+ ],
+ "heuvel": [
+  "heuvels"
+ ],
+ "voorhoofd": [
+  "voorhoofden"
+ ],
+ "godsdienst": [
+  "godsdiensten"
+ ],
+ "samenwerking": [
+  "samenwerkingen"
+ ],
+ "spiegel": [
+  "spiegels"
+ ],
+ "aanval": [
+  "aanvallen"
+ ],
+ "ongeluk": [
+  "ongelukken"
+ ],
+ "sleutel": [
+  "sleutels"
+ ],
+ "koffer": [
+  "koffers"
+ ],
+ "vereniging": [
+  "verenigingen"
+ ],
+ "woning": [
+  "woningen"
+ ],
+ "overeenkomst": [
+  "overeenkomsten"
+ ],
+ "voorzitter": [
+  "voorzitters"
+ ],
+ "milieu": [
+  "milieus"
+ ],
+ "bijdrage": [
+  "bijdragen"
+ ],
+ "overleg": [
+  "overleggen"
+ ],
+ "verrassing": [
+  "verrassingen"
+ ],
+ "vergelijking": [
+  "vergelijkingen"
+ ],
+ "gezondheid": [
+  "gezondheden"
+ ],
+ "gevangenis": [
+  "gevangenissen"
+ ],
+ "slaapkamer": [
+  "slaapkamers"
+ ],
+ "deken": [
+  "dekens"
+ ],
+ "vreugde": [
+  "vreugdes"
+ ],
+ "gemak": [
+  "gemakken"
+ ],
+ "kunstenaar": [
+  "kunstenaars"
+ ],
+ "burgemeester": [
+  "burgemeesters"
+ ],
+ "verlies": [
+  "verliezen"
+ ],
+ "eigenaar": [
+  "eigenaren"
+ ],
+ "ontmoeting": [
+  "ontmoetingen"
+ ],
+ "verslag": [
+  "verslagen"
+ ],
+ "geheugen": [
+  "geheugens"
+ ],
+ "snelheid": [
+  "snelheden"
+ ],
+ "schade": [
+  "schades"
+ ],
+ "bescherming": [
+  "beschermingen"
+ ],
+ "noodzaak": [
+  "noodzaken"
+ ],
+ "tijdschrift": [
+  "tijdschriften"
+ ],
+ "verdieping": [
+  "verdiepingen"
+ ],
+ "opvoeding": [
+  "opvoedingen"
+ ],
+ "tegenstander": [
+  "tegenstanders"
+ ],
+ "verantwoordelijkheid": [
+  "verantwoordelijkheden"
+ ],
+ "een poos": [
+  "pozen"
+ ]
+}

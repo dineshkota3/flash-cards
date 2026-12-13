@@ -42,6 +42,11 @@ const MODES: { direction: Direction; group?: VerbGroup; title: string; subtitle:
     title: 'Past participle · separable',
     subtitle: 'Separable verbs: meenemen → meegenomen',
   },
+  {
+    direction: 'nl_plural',
+    title: 'Plurals',
+    subtitle: 'See a Dutch word, type its plural',
+  },
 ]
 
 function ModeCard({

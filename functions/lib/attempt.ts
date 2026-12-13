@@ -11,7 +11,7 @@
 import { nextProgress, BOX_INTERVALS_MS, MAX_BOX } from '../../src/lib/scheduler'
 import type { Direction } from '../../src/lib/types'
 
-export const DIRECTIONS: Direction[] = ['nl_en', 'en_nl', 'nl_past', 'nl_participle']
+export const DIRECTIONS: Direction[] = ['nl_en', 'en_nl', 'nl_past', 'nl_participle', 'nl_plural']
 
 export function isDirection(value: unknown): value is Direction {
   return typeof value === 'string' && (DIRECTIONS as string[]).includes(value)

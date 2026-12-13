@@ -17,7 +17,7 @@ function makeWord(id: number): Word {
   return {
     id, english: `en${id}`, dutch: `nl${id}`, category: 'easy', english_alts: [], dutch_alts: [],
     dutch_past_forms: [], dutch_participle_forms: [],
-    dutch_present_forms: [], dutch_auxiliary: 'hebben',
+    dutch_present_forms: [], dutch_plural_forms: [], dutch_auxiliary: 'hebben',
   }
 }
 

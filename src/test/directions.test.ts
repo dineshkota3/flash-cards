@@ -10,6 +10,7 @@ function word(id: number, category: Word['category'], dutch = `nl${id}`): Word {
     dutch_participle_forms: category === 'separable_verb' || category === 'verb' || id % 2 === 0 ? ['geverleerd'] : [],
     dutch_present_forms: [],
     dutch_auxiliary: 'hebben',
+    dutch_plural_forms: id % 2 === 0 ? ['meervoud'] : [],
   }
 }
 
