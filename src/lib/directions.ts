@@ -77,13 +77,13 @@ export function wordsForDirection(words: Word[], direction: Direction, group?: V
   let pool: Word[]
   switch (direction) {
     case 'nl_past':
-      pool = words.filter((w) => w.dutch_past_forms.length > 0)
+      pool = words.filter((w) => (w.dutch_past_forms ?? []).length > 0)
       break
     case 'nl_participle':
-      pool = words.filter((w) => w.dutch_participle_forms.length > 0)
+      pool = words.filter((w) => (w.dutch_participle_forms ?? []).length > 0)
       break
     case 'nl_plural':
-      pool = words.filter((w) => w.dutch_plural_forms.length > 0)
+      pool = words.filter((w) => (w.dutch_plural_forms ?? []).length > 0)
       break
     case 'nl_en':
     case 'en_nl':
