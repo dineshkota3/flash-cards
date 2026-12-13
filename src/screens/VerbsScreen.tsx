@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import { Screen } from '../components/Screen'
 import { TabBar } from '../components/TabBar'
@@ -38,7 +39,8 @@ function ConjugationCard({ word }: { word: Word }) {
         <div className="flex gap-2">
           <dt className="w-[92px] shrink-0 text-iosgray">Past</dt>
           <dd>
-            ik {pastSg} · jij {pastSg} · hij {pastSg} · wij {pastPl}
+            {pastSg}
+            {pastPl.length > 0 && pastPl[0] !== pastSg && ` · ${pastPl.join(' · ')}`}
           </dd>
         </div>
         <div className="flex gap-2">
@@ -54,7 +56,7 @@ function ConjugationCard({ word }: { word: Word }) {
         <div className="flex gap-2">
           <dt className="w-[92px] shrink-0 text-iosgray">Future</dt>
           <dd>
-            ik zal {word.dutch} · jij zult {word.dutch} · hij zal {word.dutch} · wij zullen {word.dutch}
+            ik zal {word.dutch} · wij zullen {word.dutch}
           </dd>
         </div>
       </dl>
@@ -62,16 +64,11 @@ function ConjugationCard({ word }: { word: Word }) {
   )
 }
 
-type BoxId = 'verbs' | 'plural' | 'compsup'
-
-export function VerbsScreen() {
+/** Random conjugation flashcards (All index → Verbs box). */
+export function VerbFlashcardsScreen() {
   const { words } = useApp()
+  const navigate = useNavigate()
   const [filter, setFilter] = useState<Filter>('all')
-  const [openBox, setOpenBox] = useState<BoxId | null>('verbs')
-  // Shuffle-bag: each cycle deals every verb of the pool exactly once, so no
-  // verb shows more often than another; on exhaustion the deck reshuffles.
-  // The bag persists in localStorage so the cycle survives reloads and
-  // visits — 10 verbs today, the cycle continues with unseen ones later.
   const [deck, setDeck] = useState<Word[]>([])
   const [current, setCurrent] = useState<Word | null>(null)
 
@@ -84,21 +81,6 @@ export function VerbsScreen() {
       return true
     })
   }, [words, filter])
-
-  const pluralRows = useMemo(
-    () =>
-      words
-        .filter((w) => (w.dutch_plural_forms ?? []).length > 0)
-        .sort((a, b) => a.dutch.localeCompare(b.dutch)),
-    [words],
-  )
-  const compRows = useMemo(
-    () =>
-      words
-        .filter((w) => (w.comparatief_forms ?? []).length > 0)
-        .sort((a, b) => a.dutch.localeCompare(b.dutch)),
-    [words],
-  )
 
   // Restore the saved bag for this filter; deal a fresh deck when none exists
   // or the saved one no longer matches the verb pool.
@@ -160,121 +142,188 @@ export function VerbsScreen() {
 
   return (
     <>
+      <div className="mx-auto flex min-h-0 w-full max-w-[26rem] flex-1 flex-col px-5">
+        <header className="pt-safe px-1 pb-2">
+          <button onClick={() => navigate('/verbs')} className="text-[15px] text-iosblue">
+            ‹ All
+          </button>
+        </header>
+        <div className="flex gap-1.5">
+          {FILTERS.map((f) => (
+            <button
+              key={f.value}
+              onClick={() => setFilter(f.value)}
+              className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium ${
+                filter === f.value ? 'bg-iosblue text-white' : 'bg-iosbg text-iosgray ring-1 ring-black/5'
+              }`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <div className="mt-4 flex-1 space-y-4 overflow-y-auto pb-6">
+          {current ? (
+            <>
+              <ConjugationCard word={current} />
+              <p className="text-center text-[13px] text-iosgray">
+                {drawn} of {verbs.length} verbs
+              </p>
+              <PrimaryButton onClick={nextVerb} disabled={verbs.length <= 1}>
+                Next verb →
+              </PrimaryButton>
+            </>
+          ) : (
+            <p className="mt-8 text-center text-[15px] text-iosgray">
+              {verbs.length === 0 ? 'No verbs match this filter.' : 'Shuffling the deck…'}
+            </p>
+          )}
+        </div>
+      </div>
+      <TabBar />
+    </>
+  )
+}
+
+/** Index: three boxes navigating into the verb, plural and comp/sup pages. */
+export function VerbsScreen() {
+  const navigate = useNavigate()
+  const { words } = useApp()
+  const boxes = [
+    { to: '/verbs/flashcards', title: 'Verbs', subtitle: 'Random conjugation flashcards' },
+    {
+      to: '/verbs/plural',
+      title: 'Plural',
+      subtitle: `${words.filter((w) => (w.dutch_plural_forms ?? []).length > 0).length} words`,
+    },
+    {
+      to: '/verbs/compsup',
+      title: 'Comparative · Superlative',
+      subtitle: `${words.filter((w) => (w.comparatief_forms ?? []).length > 0).length} adjectives`,
+    },
+  ]
+  return (
+    <>
       <Screen title="All forms">
-        {/* Box 1 — Verbs (random flashcard, as before) */}
-        <section className="mt-4 rounded-3xl bg-ioscard p-4 shadow-sm ring-1 ring-black/5">
-          <button
-            onClick={() => setOpenBox(openBox === 'verbs' ? null : 'verbs')}
-            className="flex w-full items-center justify-between"
-          >
-            <span className="text-[17px] font-semibold">Verbs</span>
-            <span className="text-iosgray">{openBox === 'verbs' ? '▾' : '▸'}</span>
-          </button>
-          {openBox === 'verbs' && (
-            <div className="mt-4">
-              <div className="flex gap-1.5">
-                {FILTERS.map((f) => (
-                  <button
-                    key={f.value}
-                    onClick={() => setFilter(f.value)}
-                    className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium ${
-                      filter === f.value ? 'bg-iosblue text-white' : 'bg-iosbg text-iosgray ring-1 ring-black/5'
-                    }`}
-                  >
-                    {f.label}
-                  </button>
-                ))}
+        <div className="mt-3 space-y-3">
+          {boxes.map((b) => (
+            <button
+              key={b.to}
+              onClick={() => navigate(b.to)}
+              className="pressable flex w-full items-center justify-between rounded-3xl bg-ioscard px-4 py-4 text-left shadow-sm ring-1 ring-black/5"
+            >
+              <div>
+                <div className="text-[17px] font-semibold">{b.title}</div>
+                <div className="mt-0.5 text-[13px] text-iosgray">{b.subtitle}</div>
               </div>
-              <div className="mt-4 space-y-4">
-                {current ? (
-                  <>
-                    <ConjugationCard word={current} />
-                    <p className="text-center text-[13px] text-iosgray">
-                      {drawn} of {verbs.length} verbs
-                    </p>
-                    <PrimaryButton onClick={nextVerb} disabled={verbs.length <= 1}>
-                      Next verb →
-                    </PrimaryButton>
-                  </>
-                ) : (
-                  <p className="mt-8 text-center text-[15px] text-iosgray">
-                    {verbs.length === 0 ? 'No verbs match this filter.' : 'Shuffling the deck…'}
-                  </p>
-                )}
-              </div>
-            </div>
-          )}
-        </section>
-
-        {/* Box 2 — Plural table */}
-        <section className="mt-3 rounded-3xl bg-ioscard shadow-sm ring-1 ring-black/5">
-          <button
-            onClick={() => setOpenBox(openBox === 'plural' ? null : 'plural')}
-            className="flex w-full items-center justify-between px-4 py-4"
-          >
-            <span className="text-[17px] font-semibold">Plural</span>
-            <span className="text-[13px] text-iosgray">{pluralRows.length} words</span>
-          </button>
-          {openBox === 'plural' && (
-            <div className="max-h-96 overflow-y-auto px-4 pb-4">
-              <table className="w-full border-collapse text-[14px]">
-                <thead className="sticky top-0 bg-white">
-                  <tr>
-                    <th className="px-2 py-2 text-left font-semibold">Singular</th>
-                    <th className="px-2 py-2 text-left font-semibold">English</th>
-                    <th className="px-2 py-2 text-left font-semibold">Plural</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {pluralRows.map((w) => (
-                    <tr key={w.id} className="border-t border-black/5">
-                      <td className="px-2 py-1.5 font-medium">{w.dutch}</td>
-                      <td className="px-2 py-1.5 text-iosgray">{w.english}</td>
-                      <td className="px-2 py-1.5">{(w.dutch_plural_forms ?? []).join(' / ')}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </section>
-
-        {/* Box 3 — Comparative · Superlative table */}
-        <section className="mt-3 rounded-3xl bg-ioscard shadow-sm ring-1 ring-black/5">
-          <button
-            onClick={() => setOpenBox(openBox === 'compsup' ? null : 'compsup')}
-            className="flex w-full items-center justify-between px-4 py-4"
-          >
-            <span className="text-[17px] font-semibold">Comparative · Superlative</span>
-            <span className="text-[13px] text-iosgray">{compRows.length} adjectives</span>
-          </button>
-          {openBox === 'compsup' && (
-            <div className="max-h-96 overflow-y-auto px-4 pb-4">
-              <table className="w-full border-collapse text-[14px]">
-                <thead className="sticky top-0 bg-white">
-                  <tr>
-                    <th className="px-2 py-2 text-left font-semibold">Adjective</th>
-                    <th className="px-2 py-2 text-left font-semibold">English</th>
-                    <th className="px-2 py-2 text-left font-semibold">Comp.</th>
-                    <th className="px-2 py-2 text-left font-semibold">Sup.</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {compRows.map((w) => (
-                    <tr key={w.id} className="border-t border-black/5">
-                      <td className="px-2 py-1.5 font-medium">{w.dutch}</td>
-                      <td className="px-2 py-1.5 text-iosgray">{w.english}</td>
-                      <td className="px-2 py-1.5">{(w.comparatief_forms ?? []).join(' / ')}</td>
-                      <td className="px-2 py-1.5">{(w.superlatief_forms ?? []).join(' / ')}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </section>
+              <span className="text-iosgray">›</span>
+            </button>
+          ))}
+        </div>
       </Screen>
       <TabBar />
     </>
+  )
+}
+
+const th = 'px-2 py-2 text-left font-semibold'
+const td = 'px-2 py-1.5 align-top break-words'
+
+function TableScreen({
+  title,
+  headers,
+  children,
+}: {
+  title: string
+  headers: string[]
+  children: React.ReactNode
+}) {
+  const navigate = useNavigate()
+  return (
+    <>
+      <div className="mx-auto flex min-h-0 w-full max-w-[26rem] flex-1 flex-col px-5">
+        <header className="pt-safe px-1 pb-2">
+          <button onClick={() => navigate('/verbs')} className="text-[15px] text-iosblue">
+            ‹ All
+          </button>
+        </header>
+        <div className="flex-1 overflow-y-auto pb-6">
+          <h1 className="text-[24px] font-bold">{title}</h1>
+          <table className="mt-3 w-full table-fixed border-collapse text-[14px]">
+            <thead className="sticky top-0 bg-iosbg">
+              <tr>
+                {headers.map((h) => (
+                  <th key={h} className={`${th} border-b border-black/10`}>
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>{children}</tbody>
+          </table>
+        </div>
+      </div>
+      <TabBar />
+    </>
+  )
+}
+
+function NounRows({ words }: { words: Word[] }) {
+  const nouns = useMemo(
+    () =>
+      words
+        .filter((w) => (w.dutch_plural_forms ?? []).length > 0)
+        .sort((a, b) => a.dutch.localeCompare(b.dutch)),
+    [words],
+  )
+  return (
+    <>
+      {nouns.map((w) => (
+        <tr key={w.id} className="border-b border-black/5">
+          <td className={`${td} font-medium`}>{w.dutch}</td>
+          <td className={`${td} break-words text-iosgray`}>{w.english}</td>
+          <td className={td}>{(w.dutch_plural_forms ?? []).join(' / ')}</td>
+        </tr>
+      ))}
+    </>
+  )
+}
+
+export function PluralTableScreen() {
+  const { words } = useApp()
+  return (
+    <TableScreen title="Plural" headers={['Singular', 'English', 'Plural']}>
+      <NounRows words={words} />
+    </TableScreen>
+  )
+}
+
+function AdjectiveRows({ words }: { words: Word[] }) {
+  const adjectives = useMemo(
+    () =>
+      words
+        .filter((w) => (w.comparatief_forms ?? []).length > 0)
+        .sort((a, b) => a.dutch.localeCompare(b.dutch)),
+    [words],
+  )
+  return (
+    <>
+      {adjectives.map((w) => (
+        <tr key={w.id} className="border-b border-black/5">
+          <td className={`${td} font-medium`}>{w.dutch}</td>
+          <td className={`${td} break-words text-iosgray`}>{w.english}</td>
+          <td className={td}>{(w.comparatief_forms ?? []).join(' / ')}</td>
+          <td className={td}>{(w.superlatief_forms ?? []).join(' / ')}</td>
+        </tr>
+      ))}
+    </>
+  )
+}
+
+export function CompSupTableScreen() {
+  const { words } = useApp()
+  return (
+    <TableScreen title="Comparative · Superlative" headers={['Adjective', 'English', 'Comparative', 'Superlative']}>
+      <AdjectiveRows words={words} />
+    </TableScreen>
   )
 }

@@ -7,7 +7,12 @@ import { LoginScreen } from './screens/LoginScreen'
 import { QuizScreen } from './screens/QuizScreen'
 import { ReviewScreen } from './screens/ReviewScreen'
 import { StatsScreen } from './screens/StatsScreen'
-import { VerbsScreen } from './screens/VerbsScreen'
+import {
+  CompSupTableScreen,
+  PluralTableScreen,
+  VerbFlashcardsScreen,
+  VerbsScreen,
+} from './screens/VerbsScreen'
 
 export default function App() {
   return (
@@ -34,6 +39,30 @@ export default function App() {
         element={
           <AuthGate>
             <VerbsScreen />
+          </AuthGate>
+        }
+      />
+      <Route
+        path="/verbs/flashcards"
+        element={
+          <AuthGate>
+            <VerbFlashcardsScreen />
+          </AuthGate>
+        }
+      />
+      <Route
+        path="/verbs/plural"
+        element={
+          <AuthGate>
+            <PluralTableScreen />
+          </AuthGate>
+        }
+      />
+      <Route
+        path="/verbs/compsup"
+        element={
+          <AuthGate>
+            <CompSupTableScreen />
           </AuthGate>
         }
       />
