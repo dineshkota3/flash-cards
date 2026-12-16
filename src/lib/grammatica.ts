@@ -476,13 +476,22 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
   {
     id: 'negatie',
     title: 'Negatie — niet of geen',
-    intro: 'Dutch has two ways to negate: geen negates an indefinite noun, niet negates everything else.',
+    intro:
+      'Dutch has two ways to negate: niet (like English "not") and geen (like "no"). geen REPLACES the indefinite article een; niet negates everything else.',
     rules: [
-      'geen + noun without an article: Ik heb geen geld. · Hij heeft geen tijd.',
-      'niet for verbs, adjectives, and definite nouns: Ik werk niet. · Het is niet duur. · Ik drink de koffie niet.',
-      'niet usually stands after the rest, and before preposition phrases: Ik ga niet naar het feest.',
+      'geen replaces een (and the article slot) before a noun: Heb je een balkon? — Nee, ik heb geen balkon. · Ik heb geen geld. · Zij heeft geen grote kamer.',
+      'niet comes BEFORE adjectives: De kamer is niet groot. · Ik vind kip niet lekker.',
+      'niet comes BEFORE set phrases with verbs: John houdt niet van koffie. · Ik heb dit boek niet nodig.',
+      'niet comes at the END of the sentence when negating the whole rest: Ik betaal het eten niet.',
+      'niet before preposition phrases: De flat is niet ver van het centrum. · Ik ga niet naar het feest.',
     ],
-    examples: ['Ik heb geen geld.', 'Ik werk niet op zaterdag.', 'Dit is niet mijn fiets.'],
+    examples: [
+      'Ik heb geen idee.',
+      'De kamer is niet zonnig.',
+      'Ik betaal het eten niet.',
+      'We hebben geen tuin en geen balkon.',
+      'Dit is niet mijn fiets.',
+    ],
   },
   {
     id: 'demonstratief',
