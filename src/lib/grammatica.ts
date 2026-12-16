@@ -496,9 +496,19 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
   {
     id: 'demonstratief',
     title: 'Demonstratief — dit · deze · dat · die',
-    intro: 'Demonstratives point at something: near (hier) vs far (daar), and de-word vs het-word.',
-    rules: ['Plurals always take deze/die (de-words): deze boeken · die tafels.'],
-    examples: ['deze wijk (de, hier)', 'die taalcursus (de, daar)', 'dit geld (het, hier)', 'dat buurthuis (het, daar)'],
+    intro:
+      'Demonstratives point at something: near (hier) vs far (daar), and de-word vs het-word. They follow the same pattern as the articles.',
+    rules: [
+      'Memory trick: DE-words get an E (deze · die); HET-words get a T (dit · dat).',
+      'Plurals always take deze/die (de-words): deze boeken · die tafels.',
+      'They also work WITHOUT a noun — the noun is implied because you are pointing at it or it was mentioned earlier: Dat is mooi. · Die is van mij.',
+    ],
+    examples: [
+      'Deze broek is te wijd. (de, hier)',
+      'Pak je deze rode paprika of die groene? (de, hier/daar)',
+      'Wie is die docent daar in de kantine? (de, daar)',
+      'dit geld (het, hier) · dat buurthuis (het, daar)',
+    ],
     table: {
       headers: ['Noun type', 'hier (near)', 'daar (far)'],
       rows: [
